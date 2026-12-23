@@ -24,10 +24,9 @@ const SAHNE = [
     <path class="tunel" d="M90 60V230H250V330H365"/>${el(90, 165, 'e1')}${el(250, 230, 'e2')}${el(365, 330, 'e3')}
     <g class="kazici"><path fill="#F0E6FB" d="M-13 18H13L0 34Z"/><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#A97BDB"/><rect x="-13" y="-11" width="26" height="15" rx="6" fill="#F0E6FB"/><circle cx="-5" cy="-3" r="3" fill="#1B0B36"/><circle cx="6" cy="-3" r="3" fill="#1B0B36"/></g></g>`,
 ];
-// Logo: altıgen ametist içinde kazma + DIG yazısı
-const TAS = `<path fill="#2A1057" d="M100 4 196 58V172L100 226 4 172V58Z"/><path fill="#B98AF0" d="M100 4 196 58 162 78 100 42Z"/><path fill="#8A55CC" d="M100 4 4 58 38 78 100 42Z"/><path fill="#7440B5" d="M196 58V172L162 152V78Z"/><path fill="#5E2F9C" d="M4 58V172L38 152V78Z"/><path fill="#6A38A9" d="M100 226 196 172 162 152 100 188Z"/><path fill="#9A66DB" d="M100 226 4 172 38 152 100 188Z"/><path fill="#1B0B36" stroke="#F0E6FB" stroke-width="6" d="M100 42 162 78V152L100 188 38 152V78Z"/><path fill="none" stroke="#F0E6FB" stroke-width="8" stroke-linejoin="round" d="M100 5 195 58V172L100 225 5 172V58Z"/><path fill="#C9A0FA" stroke="#F0E6FB" stroke-width="6" stroke-linejoin="round" d="M100 26 119 47 152 60 180 107 119 86V188L100 211 81 188V86L20 107 48 60 81 47Z"/><path fill="#8A55CC" d="M100 34V204L86 186V83L100 68 86 52Z"/><path fill="#F0E6FB" d="M100 42 111 55 100 68 89 55Z"/>`;
-const YAZI = 'M16 0H62A50 50 0 0 1 62 100H0V39H26V75H60A25 25 0 0 0 60 25H0ZM147 0H177V100H147ZM345 0H266A50 50 0 0 0 266 100H345V40H286L271 62H316V75H268A25 25 0 0 1 268 25H327Z';
-const mark = `<svg viewBox="0 0 620 230" aria-hidden="true">${TAS}<path fill="currentColor" transform="translate(240 60) scale(1.1)" d="${YAZI}"/></svg>`;
+// Logo: yalnız isim. I harfi yerin altına iner (dig = kazmak).
+const logo = (yazi, sol, sag) => `<path fill="${yazi}" fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27ZM267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/><path fill="${sol}" d="M118 0H132.500V134L118 112Z"/><path fill="${sag}" d="M132.500 0H147V112L132.500 134Z"/>`;
+const mark = `<svg viewBox="0 0 267 134" aria-hidden="true">${logo('currentColor', '#D3B1FF', '#A56BEA')}</svg>`;
 const yol = { tr: '', en: 'en/', so: 'so/' };
 for (const [l, t] of Object.entries(M)) {
   const b = l === 'tr' ? '' : '../';
@@ -130,8 +129,8 @@ ${seo}
   mkdirSync(`docs/${yol[l]}`, { recursive: true });
   writeFileSync(`docs/${yol[l]}index.html`, html);
 }
-writeFileSync('docs/assets/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 0 230 230">${TAS}</svg>`);
-writeFileSync('docs/assets/dig-logo.svg', mark.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor', '#1B0B36').replace(' aria-hidden="true"', ''));
+writeFileSync('docs/assets/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#1B0B36" d="M10 0H64V54L54 64H0V10Z"/><path fill="#F0E6FB" d="M11 9H32A23 23 0 0 1 32 55H11Z"/><path fill="#9A5FE0" d="M22 17H29.500V49L22 40Z"/><path fill="#6B32B5" d="M29.500 17H37V40L29.500 49Z"/></svg>');
+for (const [ad, yazi, sol, sag] of [['dig-logo', '#1B0B36', '#9A5FE0', '#7A3FC4'], ['dig-logo-acik', '#F0E6FB', '#D3B1FF', '#A56BEA']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
 if (ORIGIN) {
   writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(yol).map((y) => `<url><loc>${ORIGIN}/${y}</loc></url>`).join('')}</urlset>\n`);
   writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
