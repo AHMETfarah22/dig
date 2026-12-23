@@ -65,6 +65,7 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 ${seo}
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
+<link rel="preload" href="${a}font/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}style.css?${V}">
 </head>
 <body>
@@ -121,15 +122,17 @@ ${seo}
   <div><h2>${e(t.iT)}</h2><p>${e(t.iP)}</p>
   <p class="tel">${e(t.tel[0])}<a href="tel:+905416264074">+90 541 626 4074</a></p><p class="tel">${e(t.tel[1])}<a href="tel:+252907554481">+252 90 755 4481</a></p></div>
   <form id="form" novalidate data-wa="${WA}" data-m="${e(t.f.m)}" data-hata="${e(t.f.hata)}">
-    <label>${e(t.f.ad)}<input name="ad" autocomplete="name" required aria-describedby="hata"></label>
-    <label>${e(t.f.tur)}<select name="tur">${t.f.t.map((x) => `<option>${e(x)}</option>`).join('')}</select></label>
+    <fieldset class="tam"><legend>${e(t.f.tur)}</legend><div class="secim">${t.f.t.map((x, i) => `<label style="--p:${Object.values(P)[(i * 5 + 2) % 12][0]};--y:${Object.values(P)[(i * 5 + 2) % 12][1]}"><input type="radio" name="tur" value="${e(x)}"${i ? '' : ' checked'}><span>${e(x)}</span></label>`).join('')}</div></fieldset>
+    <label class="tam">${e(t.f.ad)}<input name="ad" autocomplete="name" required aria-describedby="hata"></label>
+    
     <label class="tam">${e(t.f.not)}<textarea name="not" rows="4"></textarea></label>
     <p class="hata tam" id="hata" role="alert"></p>
     <button class="btn acik" type="submit">${e(t.f.btn)}</button>
   </form>
 </section>
 </main>
-<footer>${mark}<p>Data • Intelligence • Games</p><nav aria-label="${e(t.menu)} 2">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></nav><p>© 2026 DIG</p></footer>
+<footer><div class="dip"><p>Data • Intelligence • Games</p><nav aria-label="${e(t.menu)} 2">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></nav><p>© 2026 DIG</p></div>
+<svg class="dev" viewBox="0 0 267 118" aria-hidden="true" fill="currentColor"><g class="d"><path fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27Z"/></g><g class="i"><path fill="var(--i1)" d="M118 0H132.6V134L118 112Z"/><path fill="var(--i2)" d="M132.5 0H147V112L132.5 134Z"/></g><g class="g"><path d="M267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/></g></svg></footer>
 <script src="${b}app.js?${V}"></script>
 <script src="${b}oyun.js?${V}"></script>
 </body>
