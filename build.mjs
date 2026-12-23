@@ -46,7 +46,7 @@ for (const [l, t] of Object.entries(M)) {
   const uzun = (k, w, h, alt = '') => `<div class="kare"><img loading="lazy" src="${a}${k}.webp" width="${w}" height="${h}" alt="${e(alt)}"></div>`;
   const pano = (k, c, ic) => `<article class="pano ${c}" id="is-${k}" ${pan(k)}><div class="yazi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div><div class="ekran${k === 'tscan' ? ' tel3' : ''}">${ic || uzun(k, k === 'sirac' ? 1424 : 1200, boy[k], t.is[k][0])}</div></article>`;
   const kucuk = ([k, w, h]) => `<article class="kart" id="is-${k}" ${pan(k)}>${uzun(k, w, h, t.is[k][0])}<div class="bilgi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div></article>`;
-  const ornek = ([k, n]) => `<li><a class="kart" ${pan(k)} href="${DEMO}${k}/" target="_blank" rel="noopener">${uzun(`o-${k}`, 640, 1720)}<div class="bilgi"><h3>${e(n)}</h3><span class="git">${e(t.ac)}</span></div></a></li>`;
+  const ornek = ([k, n]) => `<li><div class="asili"><a class="kart" draggable="false" ${pan(k)} href="${DEMO}${k}/" target="_blank" rel="noopener">${uzun(`o-${k}`, 640, 1720)}<div class="bilgi"><h3>${e(n)}</h3><span class="git">${e(t.ac)}</span></div></a></div></li>`;
   const url = (x) => `${ORIGIN}/${yol[x]}`;
   const seo = ORIGIN ? `<link rel="canonical" href="${url(l)}">
 ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).join('\n')}
@@ -100,17 +100,17 @@ ${seo}
   </div>
   <div class="diger">${[['studio', 860, 2217], ['pms', 1280, 800], ['faro', 860, 537], ['marifet', 860, 1768]].map(kucuk).join('')}</div>
 </section>
-<section class="ad" id="ad">
-  <h2>${e(t.adT)}</h2>
-  <dl>${t.ad.map(([w, h, p]) => `<div><dt>${w}</dt><dd><h3>${e(h)}</h3><p>${e(p)}</p></dd></div>`).join('')}</dl>
+<section class="ad" id="ad" data-sahne="${b}sahne.js?${V}">
+  <div class="sabit"><canvas aria-hidden="true"></canvas><h2>${e(t.adT)}</h2>
+  <dl>${t.ad.map(([w, h, p]) => `<div><dt>${w}</dt><dd><h3>${e(h)}</h3><p>${e(p)}</p></dd></div>`).join('')}</dl></div>
 </section>
 <section class="oyun" id="oyun">
   <div><h2>${e(t.oy.T)}</h2><p>${e(t.oy.P)}</p><p id="oyun-durum" role="status" data-t="${e(t.oy.t)}" data-bitti="${e(t.oy.b)}"></p><button class="btn acik" id="oyun-yeni" type="button">${e(t.oy.y)}</button></div>
   <canvas id="tuval" width="720" height="640" tabindex="0" role="application" aria-label="${e(t.oy.a)}"></canvas>
 </section>
 <section class="ornek" id="ornek">
-  <div><h2>${e(t.orT)}</h2><p>${e(t.orP)}</p></div>
-  <ul>${Object.entries(t.or).map(ornek).join('')}</ul>
+  <div class="orbas"><div><h2>${e(t.orT)}</h2><p>${e(t.orP)}</p></div><div class="oklar"><button class="btn koyu" type="button" data-yon="-1" aria-label="${e(t.geri)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="btn koyu" type="button" data-yon="1" aria-label="${e(t.ileri)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+  <ul class="ip">${Object.entries(t.or).map(ornek).join('')}</ul>
 </section>
 <section class="surec"><h2>${e(t.suT)}</h2><ol>${t.su.map(([h, p]) => `<li><h3>${e(h)}</h3><p>${e(p)}</p></li>`).join('')}</ol></section>
 <section class="kurucu" id="kurucu">
@@ -131,7 +131,9 @@ ${seo}
   </form>
 </section>
 </main>
-<footer><div class="dip"><p>Data • Intelligence • Games</p><nav aria-label="${e(t.menu)} 2">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></nav><p>© 2026 DIG</p></div>
+<footer>
+<div class="akan" aria-hidden="true">${[0, 1, 2].map((n) => `<p>${Array.from({ length: 4 }, () => t.ad.map((x, i) => `<span>${t.ad[(i + n) % 3][0]}</span>`).join('')).join('')}</p>`).join('')}</div>
+<div class="dip"><p>Data • Intelligence • Games</p><nav aria-label="${e(t.menu)} 2">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></nav><p>© 2026 DIG</p></div>
 <svg class="dev" viewBox="0 0 267 118" aria-hidden="true" fill="currentColor"><g class="d"><path fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27Z"/></g><g class="i"><path fill="var(--i1)" d="M118 0H132.6V134L118 112Z"/><path fill="var(--i2)" d="M132.5 0H147V112L132.5 134Z"/></g><g class="g"><path d="M267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/></g></svg></footer>
 <script src="${b}app.js?${V}"></script>
 <script src="${b}oyun.js?${V}"></script>

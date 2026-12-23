@@ -124,6 +124,19 @@ dl > div:nth-child(2) { --p: #88B04B; }
 dl > div:nth-child(3) { --p: #FF6F61; }
 dd p { margin-top: 8px; max-width: 48ch; }
 
+/* 3D kazı sahnesi: app.js açarsa. Açılmazsa üstteki düz liste kalır. */
+.sabit canvas { display: none; }
+.uc { padding: 0; height: 520vh; }
+.uc .sabit { position: sticky; top: 74px; height: calc(100svh - 74px); overflow: hidden; }
+.uc canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.uc h2, .uc dl > div { opacity: 0; transition: opacity .45s, transform .8s cubic-bezier(.2, .8, .2, 1); }
+.uc h2 { position: absolute; left: var(--kenar); top: clamp(28px, 5vw, 64px); transform: translateY(-16px); }
+.uc dl { margin: 0; }
+.uc dl > div, .uc dl > div:hover { position: absolute; left: var(--kenar); right: var(--kenar); top: clamp(24px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; padding: 0; border: 0; background: none; box-shadow: none; clip-path: none; visibility: hidden; transform: translateY(30px); }
+.uc dt { font-size: clamp(40px, 6vw, 96px); line-height: 1; }
+.uc h2.on { opacity: 1; transform: none; }
+.uc dl > div.on { opacity: 1; visibility: visible; transform: none; }
+
 .oyun { background: var(--gece); color: var(--inci); padding: clamp(40px, 4vw, 60px) var(--kenar); display: grid; grid-template-columns: 5fr 7fr; gap: 40px 64px; align-items: center; }
 .oyun h2 { font-size: clamp(32px, 4.2vw, 58px); }
 .oyun p { margin-top: 20px; max-width: 42ch; }
@@ -134,7 +147,20 @@ dd p { margin-top: 8px; max-width: 48ch; }
 .ornek { background: var(--inci); padding: var(--ara) var(--kenar); }
 .ornek h2 { max-width: 18ch; }
 .ornek p { margin-top: 20px; max-width: 56ch; }
-.ornek ul { margin-top: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.orbas { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; }
+.oklar { display: flex; gap: 10px; }
+.oklar .btn { width: 58px; height: 58px; padding: 0; }
+.oklar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; }
+/* İpe asılı siteler: çekince sallanırlar (açıyı app.js verir) */
+.ip { display: flex; gap: 34px; margin: 28px calc(var(--kenar) * -1) -40px; padding: 14px var(--kenar) 70px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; }
+.ip::-webkit-scrollbar { display: none; }
+.ip.cek { cursor: grabbing; user-select: none; }
+.ip.cek a { pointer-events: none; }
+.ip li { position: relative; flex: none; width: clamp(250px, 25vw, 370px); padding-top: 34px; }
+.ip li::before, .ip li:first-child::after { content: ""; position: absolute; top: 0; left: 50%; width: calc(100% + 34px); height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q50 43 100 7' fill='none' stroke='%230B1215' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%; }
+.ip li:first-child::after { left: auto; right: 50%; }
+.asili { position: relative; height: 100%; transform-origin: 50% -28px; transform: rotate(var(--aci, 0deg)); }
+.asili::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -36px; width: 16px; height: 56px; margin-left: -8px; background: linear-gradient(90deg, var(--i2) 50%, var(--gece) 50%); clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); }
 .ornek .kare { aspect-ratio: 4/3.4; }
 .ornek .bilgi { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 14px 14px 6px; }
 .ornek .git { margin: 0; text-decoration: underline; }
@@ -182,12 +208,18 @@ form .btn { min-height: 72px; padding: 0 44px; font-size: 22px; }
 .hata { color: #FFB4AC; }
 .hata:empty { display: none; }
 footer { background: var(--gece); color: var(--inci); padding: 28px var(--kenar) 0; border-top: 1px solid var(--gece2); overflow: hidden; }
+footer { position: relative; isolation: isolate; }
+.akan { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: space-evenly; color: #222C32; font: 600 clamp(64px, 13vw, 210px)/.95 'Clash Display', sans-serif; letter-spacing: -.02em; }
+.akan p { display: flex; width: max-content; animation: akan 70s linear infinite; }
+.akan p:nth-child(2) { animation-direction: reverse; animation-duration: 90s; }
+.akan span { padding-right: .32em; }
+@keyframes akan { to { transform: translateX(-50%); } }
 .dip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; font-size: 16px; }
 .dip nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .dip nav a { padding: 12px 0; text-underline-offset: 5px; }
 .dip nav a:hover { text-decoration-color: #FF6F61; text-decoration-thickness: 3px; }
 /* Dev isim: I harfi sayfanın altından aşağı iner */
-.dev { display: block; width: 100%; height: auto; margin-top: clamp(36px, 5vw, 72px); overflow: visible; }
+.dev { display: block; width: 100%; height: auto; margin-top: clamp(70px, 11vw, 170px); overflow: visible; }
 .dev g { transition: fill .35s, transform .7s var(--yay); }
 .dev .d:hover { fill: #92A8D1; }
 .dev .i:hover { --i1: #F9EC9A; --i2: #F5DF4D; transform: translateY(9px); }
@@ -203,7 +235,10 @@ footer { background: var(--gece); color: var(--inci); padding: 28px var(--kenar)
   .yazi { padding: 0 24px 0 0; }
   .yazi .git { margin-top: 14px; }
   .ekran:not(.tel3) { aspect-ratio: 16/11; }
-  .ornek ul { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .uc dl > div, .uc dl > div:hover { display: block; top: 26px; max-width: 620px; }
+  .uc dd { margin-top: 14px; }
+  .uc dd p { font-size: 16px; line-height: 1.45; }
+  .oklar { display: none; }
   .diger { gap: 18px; }
   .kurucu > img { position: static; }
   .tel3 { height: 330px; }
@@ -218,7 +253,7 @@ footer { background: var(--gece); color: var(--inci); padding: 28px var(--kenar)
   .ust { gap: 8px; padding-inline: 16px; }
   .logo svg { height: 36px; margin-top: 4px; }
   .ust .btn { padding: 0 13px; font-size: 14px; }
-  .diger, form, .surec ol, .ornek ul { grid-template-columns: 1fr; }
+  .diger, form, .surec ol { grid-template-columns: 1fr; }
   .pano { --k: 26px; }
   .tel3 { gap: 8px; height: 230px; }
   .tel3 > img { border-radius: 12px 12px 0 0; }
