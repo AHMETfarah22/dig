@@ -4,6 +4,7 @@ import M from './metin.mjs';
 const V = Date.now().toString(36); // tarayıcı eski dosyayı göstermesin diye
 const ORIGIN = 'https://xn--dg-hpa.com'; // dıg.com (noktasız ı) alan adının teknik yazılışı. Değişirse docs/CNAME de değişmeli.
 const WA = 'https://wa.me/905416264074';
+const INSTA = 'https://www.instagram.com/akram126131/'; // DIG hesabı. Kullanıcı adı değişirse burası da değişir.
 const DEMO = 'https://ahmetfarah22.github.io/ornek-siteler/';
 const LINK = { sark: 'https://sarkkosesi.online/', sirac: 'https://18martsirackoleji.k12.tr/', faro: 'https://ahmetfarah22.github.io/faroperfom/', marifet: 'https://ahmetfarah22.github.io/Yamek-listy/', mode: 'https://modeacademy.tr/', studio: 'https://modeacademy.com.tr/', resto: 'https://ahmetfarah22.github.io/FARO-RESTUREND-AND-COFFE/' };
 const KOD = { tscan: 'https://github.com/AHMETfarah22/qr_cd' };
@@ -139,9 +140,16 @@ ${seo}
 </section>
 </main>
 <footer>
-<div class="akan" aria-hidden="true">${[0, 1, 2].map((n) => `<p>${Array.from({ length: 4 }, () => t.ad.map((x, i) => `<span>${t.ad[(i + n) % 3][0]}</span>`).join('')).join('')}</p>`).join('')}</div>
-<div class="dip"><p>Data • Intelligence • Games</p><nav aria-label="${e(t.menu)} 2">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></nav><p>© 2026 DIG</p></div>
-<svg class="dev" viewBox="0 0 267 118" aria-hidden="true" fill="currentColor"><g class="d"><path fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27Z"/></g><g class="i"><path fill="var(--i1)" d="M118 0H132.6V134L118 112Z"/><path fill="var(--i2)" d="M132.5 0H147V112L132.5 134Z"/></g><g class="g"><path d="M267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/></g></svg></footer>
+<div class="dip">
+  <div class="soz"><p>${e(t.h1)}</p><a class="btn acik" href="${WA}" target="_blank" rel="noopener">${e(t.alt.yaz)}</a></div>
+  <div><h3>${e(t.alt.ilet)}</h3><ul><li><a href="tel:+905416264074">+90 541 626 4074</a> <small>${e(t.tel[0])}</small></li><li><a href="tel:+252907554481">+252 90 755 4481</a> <small>${e(t.tel[1])}</small></li><li><a href="${INSTA}" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></li><li><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+  <nav aria-label="${e(t.menu)} 2"><h3>DIG</h3><ul>${t.nav.map(([i, n]) => `<li><a href="#${i}">${e(n)}</a></li>`).join('')}<li><a href="#oyun">${e(t.harf[2])}</a></li></ul></nav>
+  <div><h3>${e(t.nav[2][1])}</h3><ul>${['otel', 'restoran', 'e-ticaret', 'klinik', 'emlak'].map((k) => `<li><a href="${DEMO}${k}/" target="_blank" rel="noopener">${e(t.or[k])}</a></li>`).join('')}</ul></div>
+</div>
+<div class="yer"><div class="akan" aria-hidden="true">${[0, 1].map((n) => `<p>${Array.from({ length: 4 }, () => t.ad.map((x, i) => `<span>${t.ad[(i + n) % 3][0]}</span>`).join('')).join('')}</p>`).join('')}</div>
+<svg class="dev" viewBox="0 0 267 100" aria-hidden="true" fill="currentColor"><clipPath id="ust-yer"><path d="M100-90H165V100H100Z"/></clipPath><clipPath id="alt-yer"><path d="M100 100H165V160H100Z"/></clipPath><path class="d" fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27Z"/>${['ust', 'alt'].map((x) => `<g clip-path="url(#${x}-yer)"><g class="in"><g class="i ${x}-i"><path fill="var(--i1)" d="M118 0H132.6V134L118 112Z"/><path fill="var(--i2)" d="M132.5 0H147V112L132.5 134Z"/></g></g></g>`).join('')}<path class="g" d="M267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/></svg></div>
+<div class="toprak"><p>© 2026 DIG</p><p>Data • Intelligence • Games</p><a href="#icerik">${e(t.alt.yukari)}</a></div>
+</footer>
 <script src="${b}app.js?${V}"></script>
 <script src="${b}oyun.js?${V}"></script>
 </body>

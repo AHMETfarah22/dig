@@ -3,7 +3,7 @@ export default {
 tr: {
   title: 'DIG | Web sitesi, yönetim sistemi, mobil uygulama ve yapay zekâ',
   desc: 'DIG (Data • Intelligence • Games) otel, okul, restoran ve işletmeler için web sitesi, yönetim sistemi, mobil uygulama ve yapay zekâ kurar. Türkiye ve Somali.',
-  skip: 'İçeriğe geç', nav: [['isler', 'İşler'], ['ad', 'Ne yapıyoruz'], ['ornek', 'Örnek siteler'], ['kurucu', 'Kurucu']], menu: 'Ana menü', dil: 'Dil', cta: 'Proje başlat',
+  skip: 'İçeriğe geç', nav: [['isler', 'İşler'], ['ad', 'Ne yapıyoruz'], ['ornek', 'Örnek siteler'], ['kurucu', 'Kurucu']], menu: 'Ana menü', dil: 'Dil', cta: 'Proje başlat', alt: { ilet: 'İletişim', yaz: 'WhatsApp’tan yazın', yukari: 'Başa dön' },
   h1: 'Otelin, okulun, restoranın yazılımını kuruyoruz.', gor: 'İşlere bak',
   harf: ['Mode Academy', 'TScan', 'Kazı oyunu'],
   adT: 'Adımız, çalışma şeklimiz',
@@ -36,7 +36,7 @@ tr: {
 en: {
   title: 'DIG | Websites, management systems, mobile apps and AI',
   desc: 'DIG (Data • Intelligence • Games) builds websites, management systems, mobile apps and AI for hotels, schools, restaurants and businesses in Turkey and Somalia.',
-  skip: 'Skip to content', nav: [['isler', 'Work'], ['ad', 'What we do'], ['ornek', 'Sample sites'], ['kurucu', 'Founder']], menu: 'Main menu', dil: 'Language', cta: 'Start a project',
+  skip: 'Skip to content', nav: [['isler', 'Work'], ['ad', 'What we do'], ['ornek', 'Sample sites'], ['kurucu', 'Founder']], menu: 'Main menu', dil: 'Language', cta: 'Start a project', alt: { ilet: 'Contact', yaz: 'Message us on WhatsApp', yukari: 'Back to top' },
   h1: 'We build the software hotels, schools and restaurants run on.', gor: 'See the work',
   harf: ['Mode Academy', 'TScan', 'Digging game'],
   adT: 'Our name is how we work',
@@ -69,7 +69,7 @@ en: {
 so: {
   title: 'DIG | Websaydhyo, nidaamyo maamul, barnaamijyo mobil iyo AI',
   desc: 'DIG (Data • Intelligence • Games) waxay huteelada, dugsiyada, makhaayadaha iyo ganacsiyada u dhistaa websaydhyo, nidaamyo maamul, barnaamijyo mobil iyo AI.',
-  skip: 'U gudub qoraalka', nav: [['isler', 'Shaqooyinka'], ['ad', 'Waxa aan qabanno'], ['ornek', 'Tusaalooyin'], ['kurucu', 'Aasaasaha']], menu: 'Menu', dil: 'Luqadda', cta: 'Bilow mashruuc',
+  skip: 'U gudub qoraalka', nav: [['isler', 'Shaqooyinka'], ['ad', 'Waxa aan qabanno'], ['ornek', 'Tusaalooyin'], ['kurucu', 'Aasaasaha']], menu: 'Menu', dil: 'Luqadda', cta: 'Bilow mashruuc', alt: { ilet: 'La xiriir', yaz: 'Nagu soo qor WhatsApp', yukari: 'Kor u noqo' },
   h1: 'Waxaan software u dhisnaa huteelada, dugsiyada iyo makhaayadaha.', gor: 'Eeg shaqooyinka',
   harf: ['Mode Academy', 'TScan', 'Ciyaarta qodista'],
   adT: 'Magacayagu waa sida aan u shaqeyno',
