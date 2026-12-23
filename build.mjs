@@ -146,8 +146,10 @@ ${seo}
   <nav aria-label="${e(t.menu)} 2"><h3>DIG</h3><ul>${t.nav.map(([i, n]) => `<li><a href="#${i}">${e(n)}</a></li>`).join('')}<li><a href="#oyun">${e(t.harf[2])}</a></li></ul></nav>
   <div><h3>${e(t.nav[2][1])}</h3><ul>${['otel', 'restoran', 'e-ticaret', 'klinik', 'emlak'].map((k) => `<li><a href="${DEMO}${k}/" target="_blank" rel="noopener">${e(t.or[k])}</a></li>`).join('')}</ul></div>
 </div>
-<div class="yer"><div class="akan" aria-hidden="true">${[0, 1].map((n) => `<p>${Array.from({ length: 4 }, () => t.ad.map((x, i) => `<span>${t.ad[(i + n) % 3][0]}</span>`).join('')).join('')}</p>`).join('')}</div>
-<svg class="dev" viewBox="0 0 267 100" aria-hidden="true" fill="currentColor"><clipPath id="ust-yer"><path d="M100-90H165V100H100Z"/></clipPath><clipPath id="alt-yer"><path d="M100 100H165V160H100Z"/></clipPath><path class="d" fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27Z"/>${['ust', 'alt'].map((x) => `<g clip-path="url(#${x}-yer)"><g class="in"><g class="i ${x}-i"><path fill="var(--i1)" d="M118 0H132.6V134L118 112Z"/><path fill="var(--i2)" d="M132.5 0H147V112L132.5 134Z"/></g></g></g>`).join('')}<path class="g" d="M267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/></svg></div>
+<div class="gece" aria-hidden="true"><div class="sahne">
+${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="pan" tabindex="-1" href="${DEMO}${k}/" target="_blank" rel="noopener"><img loading="lazy" src="${a}o-${k}.webp" width="640" height="1720" alt=""></a>`).join('')}
+<picture><source media="(max-width: 700px)" srcset="${a}film/gece-dik.webp" width="1080" height="1920"><img loading="lazy" src="${a}film/gece.webp" width="2000" height="1125" alt=""></picture>
+</div></div>
 <div class="toprak"><p>© 2026 DIG</p><p>Data • Intelligence • Games</p><a href="#icerik">${e(t.alt.yukari)}</a></div>
 </footer>
 <script src="${b}app.js?${V}"></script>
