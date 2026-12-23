@@ -362,3 +362,7 @@ footer { position: relative; background: var(--gece); color: var(--inci); border
   .neler dl, .yalin ul, .benzer .diger { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) { .dip nav li a { white-space: normal; } }
+.dip .soz p:has(+ .slogan) { margin-bottom: 14px; }
+.dip .soz .slogan { font: 500 19px/1.4 'General Sans', sans-serif; max-width: none; color: #C9C5BB; }
+[lang=so] .acilis h2 { max-width: none; }
+@media (min-width: 701px) { [lang=so] .acilis h2 { max-width: 19ch; } }

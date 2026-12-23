@@ -5,6 +5,7 @@ import S from './sayfalar.mjs';
 const V = Date.now().toString(36); // tarayıcı eski dosyayı göstermesin diye
 const ORIGIN = 'https://xn--dg-hpa.com'; // dıg.com (noktasız ı) alan adının teknik yazılışı. Değişirse docs/CNAME de değişmeli.
 const WA = 'https://wa.me/905416264074';
+const SLOGAN = 'Dig u istaag, dig u dhis website'; // Somalice söz oyunu: dimdik dur, sağlam kur
 const INSTA = 'https://www.instagram.com/dig.yazilim/'; // DIG hesabı. Kullanıcı adı değişirse burası da değişir.
 const DEMO = 'https://ahmetfarah22.github.io/ornek-siteler/';
 const LINK = { sark: 'https://sarkkosesi.online/', sirac: 'https://18martsirackoleji.k12.tr/', faro: 'https://ahmetfarah22.github.io/faroperfom/', marifet: 'https://ahmetfarah22.github.io/Yamek-listy/', mode: 'https://modeacademy.tr/', studio: 'https://modeacademy.com.tr/', resto: 'https://ahmetfarah22.github.io/FARO-RESTUREND-AND-COFFE/' };
@@ -170,7 +171,7 @@ ${k ? ust : ana}<section class="iletisim" id="iletisim">
 </main>
 <footer>
 <div class="dip">
-  <div class="soz"><p>${e(t.h1)}</p><a class="btn acik" href="${WA}" target="_blank" rel="noopener">${e(t.alt.yaz)}</a></div>
+  <div class="soz"><p>${e(t.h1)}</p><p class="slogan" lang="so">${SLOGAN}</p><a class="btn acik" href="${WA}" target="_blank" rel="noopener">${e(t.alt.yaz)}</a></div>
   <div><h3>${e(t.alt.ilet)}</h3><ul><li><a href="tel:+905416264074">+90 541 626 4074</a> <small>${e(t.tel[0])}</small></li><li><a href="tel:+252907554481">+252 90 755 4481</a> <small>${e(t.tel[1])}</small></li><li><a href="${INSTA}" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></li><li><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></li></ul></div>
   <nav aria-label="${e(t.menu)} 2"><h3>DIG</h3><ul>${t.nav.map(([i, n]) => `<li><a href="${ev}#${i}">${e(n)}</a></li>`).join('')}<li><a href="${ev}#oyun">${e(t.harf[2])}</a></li></ul></nav>
   <nav aria-label="${e(t.hizT)}"><h3>${e(t.hizT)}</h3><ul>${Object.keys(S).map((x) => `<li><a href="${alt(x)}"${x === k ? ' aria-current="page"' : ''}>${e(S[x][l].ad)}</a></li>`).join('')}</ul></nav>

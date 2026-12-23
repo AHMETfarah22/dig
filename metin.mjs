@@ -72,7 +72,7 @@ so: {
   skip: 'U gudub qoraalka', nav: [['ad', 'Waxa aan qabanno'], ['isler', 'Shaqooyinka'], ['ornek', 'Tusaalooyin'], ['kurucu', 'Aasaasaha']], kiT: 'Cidda aan u dhisno', hizT: 'Adeegyada', menu: 'Menu', mn: 'Menu', dil: 'Luqadda', cta: 'Bilow mashruuc', alt: { ilet: 'La xiriir', yaz: 'Nagu soo qor WhatsApp', yukari: 'Kor u noqo' },
   h1: 'Waxaan software u dhisnaa huteelada, dugsiyada iyo makhaayadaha.', gor: 'Eeg shaqooyinka',
   harf: ['Mode Academy', 'TScan', 'Ciyaarta qodista'],
-  adT: 'Magacayagu waa sida aan u shaqeyno',
+  adT: 'Dig u istaag, dig\u00a0u\u00a0dhis\u00a0website',
   ad: [
     ['Data', 'Xogta ganacsigaaga hal shaashad', 'Ballansashada, diiwaangelinta iyo dalabaadku hal guddi ayay ku kulmaan. Buuxsanka iyo dakhliga si toos ah ayaad u aragtaa. Waxaan u dhisnaa websayd, barnaamij mobil ama software kombuyuutar.'],
     ['Intelligence', 'AI shaqo dhab ah qabta', 'TScan, AI-gu wuxuu akhriyaa PDF-ka la soo geliyo oo su’aalo ka diyaariyaa. Sidaas oo kale ayaan ugu isticmaalnaa dukumentiyadaada iyo shaqadaada.'],
