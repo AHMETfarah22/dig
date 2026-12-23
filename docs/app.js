@@ -24,10 +24,10 @@ const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches, film =
 if (!azHareket) {
   const video = film.querySelector('video'), tuval = film.querySelector('canvas'), kalem = tuval.getContext('2d', { alpha: false });
   const bas = film.querySelector('.bas'), sozler = [...film.querySelectorAll('dl > div')];
-  const dik = matchMedia('(max-aspect-ratio: 1/1)').matches, adim = dik ? 2 : 1, KARE = 234, yol = film.dataset.kare;
+  const dik = matchMedia('(max-aspect-ratio: 1/1)').matches, adim = dik ? 2 : 1, KARE = dik ? 250 : 234, yol = film.dataset.kare;
   // [kaydırma, kare]: yazı okunurken film yavaşlar
-  const CIZELGE = [[0, 0], [0.03, 1], [0.27, 46], [0.41, 65], [0.6, 122], [0.72, 145], [0.9, 216], [1, 233]], SOZ = [[0.255, 0.42], [0.55, 0.73], [0.85, 1.01]];
-  video.src = `${yol}kazi.mp4?${film.dataset.v}`; video.play().catch(() => {});
+  const CIZELGE = dik ? [[0, 0], [0.03, 1], [0.27, 62], [0.41, 81], [0.6, 138], [0.72, 161], [0.9, 232], [1, 249]] : [[0, 0], [0.03, 1], [0.27, 46], [0.41, 65], [0.6, 122], [0.72, 145], [0.9, 216], [1, 233]], SOZ = [[0.255, 0.42], [0.55, 0.73], [0.85, 1.01]];
+  video.src = `${yol}${dik ? 'kazi-dik' : 'kazi'}.mp4?${film.dataset.v}`; video.play().catch(() => {});
   bas.classList.add('on');
   const veri = [], resim = new Map(), bekleyen = new Set();
   let P = 0, son = -1, gorunur = true, once = 0, calisiyor = false, duruyor = true;

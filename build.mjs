@@ -82,7 +82,7 @@ ${seo}
   <span class="durak" id="ad"></span>
   <div class="sabit">
     <img class="ilk" src="${a}film/son.webp" width="1280" height="720" alt="${e(t.filmAlt)}" fetchpriority="high">
-    <video muted playsinline preload="auto" poster="${a}film/ilk.webp" aria-hidden="true" tabindex="-1"></video>
+    <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <canvas aria-hidden="true"></canvas>
     <div class="bas"><h1>${e(t.h1)}</h1><a class="btn acik" href="#isler">${e(t.gor)}</a></div>
     <dl>${t.ad.map(([w, h, p]) => `<div><dt>${w}</dt><dd><h3>${e(h)}</h3><p>${e(p)}</p></dd></div>`).join('')}</dl>

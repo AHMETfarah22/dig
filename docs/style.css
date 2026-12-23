@@ -265,8 +265,6 @@ footer { position: relative; isolation: isolate; }
   .surec li::before { font-size: 54px; margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-/* Dik ekranda harfler sığsın: gökyüzü yukarı, toprak aşağı uzar */
-@media (max-aspect-ratio: 1/1) {
-  .oynar .sabit { background: linear-gradient(180deg, #BFCFD8, #EFE9DD 34%, #5A462D 58%, var(--gece) 84%); }
-  .oynar .film .sabit video { inset: 24% 0 auto; height: auto; aspect-ratio: 13/10; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 80%, transparent); }
-}
+/* Dik ekranda (telefon) dik film oynar; bu resimler video gelene kadar görünür */
+.oynar .sabit { background: url(assets/film/ilk.webp) center / cover; }
+@media (max-aspect-ratio: 1/1) { .oynar .sabit { background-image: url(assets/film/ilk-dik.webp); } }
