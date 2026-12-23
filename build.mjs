@@ -38,6 +38,13 @@ const RENK = { mode: 'mavi', resto: 'peri', sark: 'yesil', sirac: 'sari', tscan:
 const pan = (k) => `style="--p:${P[RENK[k]][0]};--y:${P[RENK[k]][1]}"`;
 const mark = `<svg viewBox="0 0 267 134" aria-hidden="true">${logo('currentColor', 'var(--i1)', 'var(--i2)')}</svg>`;
 const yol = { tr: '', en: 'en/', so: 'so/' };
+// Google'ın okuduğu firma bilgisi. Kişi kaydı afmcoding.com ile aynı kimliği kullanır.
+const bilgi = (l, t, url) => ({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'dıg.com', 'dig.yazilim'], inLanguage: Object.keys(M), publisher: { '@id': `${ORIGIN}/#org` } },
+  { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'Data • Intelligence • Games'], url: `${ORIGIN}/`, description: t.desc, logo: { '@type': 'ImageObject', url: `${ORIGIN}/assets/logo-512.png`, width: 512, height: 512 }, image: `${ORIGIN}/assets/og.jpg`, founder: { '@id': 'https://afmcoding.com/#person' }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }], contactPoint: [['+905416264074', 'TR'], ['+252907554481', 'SO']].map(([telephone, areaServed]) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone, areaServed, availableLanguage: ['tr', 'en', 'so'] })), sameAs: [INSTA] },
+  { '@type': 'Person', '@id': 'https://afmcoding.com/#person', name: 'Ahmed Farah Mohamed', url: 'https://afmcoding.com/', worksFor: { '@id': `${ORIGIN}/#org` }, sameAs: ['https://github.com/AHMETfarah22'] },
+  { '@type': 'WebPage', '@id': `${url(l)}#webpage`, url: url(l), name: t.title, description: t.desc, inLanguage: l, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` }, primaryImageOfPage: `${ORIGIN}/assets/og.jpg` },
+] });
 for (const [l, t] of Object.entries(M)) {
   const b = l === 'tr' ? '' : '../';
   const a = `${b}assets/`;
@@ -53,7 +60,7 @@ for (const [l, t] of Object.entries(M)) {
 ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${url('tr')}">
 <meta property="og:url" content="${url(l)}"><meta property="og:image" content="${ORIGIN}/assets/og.jpg?${V}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'DIG', alternateName: 'Data • Intelligence • Games', url: url('tr'), logo: `${ORIGIN}/assets/icon.svg`, founder: { '@type': 'Person', name: 'Ahmed Farah Mohamed', url: 'https://afmcoding.com/' }, areaServed: ['TR', 'SO'] })}</script>` : '<meta name="robots" content="noindex">';
+<script type="application/ld+json">${JSON.stringify(bilgi(l, t, url)).replace(/</g, "\\u003c")}</script>` : '<meta name="robots" content="noindex">';
   const html = `<!doctype html>
 <!-- build.mjs üretir. Yazılar metin.mjs içinde. -->
 <html lang="${l}">
@@ -62,10 +69,12 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(t.title)}</title>
 <meta name="description" content="${e(t.desc)}">
-<meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.desc)}"><meta property="og:type" content="website">
+<meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="DIG Yazılım">
 ${seo}
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
+<link rel="icon" href="${a}ikon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="${a}ikon-180.png">
 <script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('oynar')</script>
 <link rel="preload" href="${a}font/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}style.css?${V}">
@@ -164,7 +173,7 @@ ${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="
 writeFileSync('docs/assets/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#0B1215" d="M10 0H64V54L54 64H0V10Z"/><path fill="#F4F1EA" d="M11 9H32A23 23 0 0 1 32 55H11Z"/><path fill="#74777B" d="M22 17H29.500V49L22 40Z"/><path fill="#2C3237" d="M29.500 17H37V40L29.500 49Z"/></svg>');
 for (const [ad, yazi, sol, sag] of [['dig-logo', O, '#74777B', '#3F454A'], ['dig-logo-acik', N, '#C9C5BB', '#96938B']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
 if (ORIGIN) {
-  writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(yol).map((y) => `<url><loc>${ORIGIN}/${y}</loc></url>`).join('')}</urlset>\n`);
+  writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${Object.values(yol).map((y) => `<url><loc>${ORIGIN}/${y}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${Object.entries(yol).map(([d, z]) => `<xhtml:link rel="alternate" hreflang="${d}" href="${ORIGIN}/${z}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/"/></url>`).join('')}</urlset>\n`);
   writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 }
 console.log('tamam');
