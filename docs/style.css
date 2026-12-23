@@ -325,3 +325,40 @@ footer { position: relative; background: var(--gece); color: var(--inci); border
 /* Dik ekranda (telefon) dik film oynar; bu resimler video gelene kadar görünür */
 .oynar .sabit { background: url(assets/film/ilk.webp?2) center / cover; }
 @media (max-aspect-ratio: 1/1) { .oynar .sabit { background-image: url(assets/film/ilk-dik.webp?2); } }
+/* Kimin için: üç sayfaya giden büyük bağlantılar */
+.kime { background: var(--kum); padding: var(--ara) var(--kenar); }
+.kime ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(32px, 4vw, 56px); }
+.kime a { --k: 26px; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(200px, 21vw, 320px); height: 100%; padding: 28px; background: var(--gece); color: var(--inci); clip-path: var(--kesik); text-decoration: none; transition: background-color .3s, color .3s; }
+.kime a:is(:hover, :focus-visible) { background: var(--p); color: var(--y); }
+.kime a:focus-visible { outline-offset: -10px; }
+.kime h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; }
+.kime p { margin-top: 10px; max-width: 30ch; }
+/* Ayrı sayfalar */
+.kapak { background: var(--kum); padding: clamp(36px, 5vw, 80px) var(--kenar); display: grid; grid-template-columns: 5fr 6fr; gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
+.kapak h1 { font-size: clamp(38px, 4.8vw, 74px); }
+.kapak p { margin-top: 22px; max-width: 46ch; font-size: 20px; }
+.kapak .dug { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
+.kapak .dug .git { margin: 0; }
+.kapak > img { --k: 34px; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; clip-path: var(--kesik); }
+.yalin ul { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.yalin li a { display: block; width: fit-content; padding: 6px 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; text-underline-offset: 6px; white-space: nowrap; }
+.neler, .sorular { background: var(--inci); padding: var(--ara) var(--kenar); display: grid; grid-template-columns: 5fr 7fr; gap: 36px clamp(32px, 6vw, 96px); align-items: start; }
+.neler h2, .sorular h2 { font-size: clamp(32px, 4.2vw, 58px); position: sticky; top: 110px; }
+.neler dl { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(24px, 3vw, 48px); }
+.neler dl > div { display: block; }
+.neler dt { font-size: 22px; line-height: 1.25; }
+.neler dd { margin: 8px 0 0; }
+.benzer { background: var(--kum); padding: var(--ara) var(--kenar); }
+.benzer .kart:not(:hover, :focus-within, .gez) { background: var(--inci); }
+.benzer > p { margin-top: 18px; max-width: 56ch; }
+.benzer .diger { grid-template-columns: repeat(2, 1fr); padding: 0; margin-top: 40px; }
+.sorular p { margin: 0 0 20px; max-width: 60ch; }
+@media (max-width: 900px) {
+  .kime ul, .kapak, .neler, .sorular { grid-template-columns: 1fr; }
+  .kime a { min-height: 170px; }
+  .neler h2, .sorular h2 { position: static; }
+}
+@media (max-width: 620px) {
+  .neler dl, .yalin ul, .benzer .diger { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) { .dip nav li a { white-space: normal; } }

@@ -21,7 +21,7 @@ if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion:
 }
 // Açılış filmi: video bir kez oynar; kaydırınca kareler tuvalde ilerler
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches, film = document.querySelector('.film');
-if (!azHareket) {
+if (!azHareket && film) {
   const video = film.querySelector('video'), tuval = film.querySelector('canvas'), kalem = tuval.getContext('2d', { alpha: false });
   const bas = film.querySelector('.bas'), sozler = [...film.querySelectorAll('dl > div')];
   const dik = matchMedia('(max-aspect-ratio: 1/1)').matches, adim = dik ? 2 : 1, KARE = dik ? 250 : 234, yol = film.dataset.kare;
@@ -71,7 +71,9 @@ if (!azHareket) {
   video.addEventListener('canplaythrough', basla, { once: true }); addEventListener('scroll', basla, { once: true, passive: true }); setTimeout(basla, 2500);
 }
 // İpe asılı siteler: fareyle çekilir, hıza göre sallanır
-const ip = document.querySelector('.ip'), asili = [...ip.querySelectorAll('.asili')].map((el, i) => ({ el, a: 0, h: 0, k: 70 + (i * 37) % 40 }));
+const ip = document.querySelector('.ip');
+if (ip) {
+const asili = [...ip.querySelectorAll('.asili')].map((el, i) => ({ el, a: 0, h: 0, k: 70 + (i * 37) % 40 }));
 let onceki = ip.scrollLeft, zaman = 0, donuyor = false, savrul = 0, cekis = null;
 function salla(z) {
   const dt = Math.min(0.032, (z - zaman) / 1000 || 0.016); zaman = z;
@@ -98,6 +100,7 @@ addEventListener('pointermove', (o) => {
 document.querySelectorAll('.oklar button').forEach((d) => d.addEventListener('click', () => ip.scrollBy({ left: d.dataset.yon * ip.clientWidth * 0.7, behavior: azHareket ? 'auto' : 'smooth' })));
 // İpe ilk gelişte hafif bir rüzgâr
 new IntersectionObserver((l, g) => { if (l[0].isIntersecting) { g.disconnect(); asili.forEach((x, i) => { x.h = 26 + (i % 3) * 9; }); uyandir(); } }, { threshold: 0.4 }).observe(ip);
+}
 const form = document.getElementById('form');
 form.addEventListener('submit', (o) => {
   o.preventDefault();
@@ -119,6 +122,6 @@ ac.addEventListener('click', () => menuYap(ac.getAttribute('aria-expanded') !== 
 document.querySelector('.ust').addEventListener('click', (o) => { if (o.target.closest('a')) menuYap(false); });
 addEventListener('keydown', (o) => { if (o.key === 'Escape' && ac.getAttribute('aria-expanded') === 'true') { menuYap(false); ac.focus(); } });
 dar.addEventListener('change', () => menuYap(false));
-const bolum = [...menu.querySelectorAll('a:not(.btn)')].map((x) => [x, document.querySelector(x.hash).closest('section')]);
+const bolum = [...menu.querySelectorAll('a:not(.btn)')].map((x) => [x, document.querySelector(x.hash)?.closest('section')]).filter(([, b]) => b);
 const goz2 = new IntersectionObserver((l) => l.forEach((x) => bolum.forEach(([m, b]) => { if (b === x.target) x.isIntersecting ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'); })), { rootMargin: '-45% 0px -54% 0px' });
 bolum.forEach(([, b]) => goz2.observe(b));

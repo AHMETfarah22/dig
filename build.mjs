@@ -1,6 +1,7 @@
 // node build.mjs  ->  docs/ klasörünü üretir
 import { writeFileSync, mkdirSync } from 'node:fs';
 import M from './metin.mjs';
+import S from './sayfalar.mjs';
 const V = Date.now().toString(36); // tarayıcı eski dosyayı göstermesin diye
 const ORIGIN = 'https://xn--dg-hpa.com'; // dıg.com (noktasız ı) alan adının teknik yazılışı. Değişirse docs/CNAME de değişmeli.
 const WA = 'https://wa.me/905416264074';
@@ -39,14 +40,20 @@ const pan = (k) => `style="--p:${P[RENK[k]][0]};--y:${P[RENK[k]][1]}"`;
 const mark = `<svg viewBox="0 0 267 134" aria-hidden="true">${logo('currentColor', 'var(--i1)', 'var(--i2)')}</svg>`;
 const yol = { tr: '', en: 'en/', so: 'so/' };
 // Google'ın okuduğu firma bilgisi. Kişi kaydı afmcoding.com ile aynı kimliği kullanır.
-const bilgi = (l, t, url) => ({ '@context': 'https://schema.org', '@graph': [
+const bilgi = (l, t, url, pg, k) => ({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'dıg.com', 'dig.yazilim'], inLanguage: Object.keys(M), publisher: { '@id': `${ORIGIN}/#org` } },
   { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'Data • Intelligence • Games'], url: `${ORIGIN}/`, description: t.desc, logo: { '@type': 'ImageObject', url: `${ORIGIN}/assets/logo-512.png`, width: 512, height: 512 }, image: `${ORIGIN}/assets/og.jpg`, founder: { '@id': 'https://afmcoding.com/#person' }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }], contactPoint: [['+905416264074', 'TR'], ['+252907554481', 'SO']].map(([telephone, areaServed]) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone, areaServed, availableLanguage: ['tr', 'en', 'so'] })), sameAs: [INSTA] },
   { '@type': 'Person', '@id': 'https://afmcoding.com/#person', name: 'Ahmed Farah Mohamed', url: 'https://afmcoding.com/', worksFor: { '@id': `${ORIGIN}/#org` }, sameAs: ['https://github.com/AHMETfarah22'] },
-  { '@type': 'WebPage', '@id': `${url(l)}#webpage`, url: url(l), name: t.title, description: t.desc, inLanguage: l, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` }, primaryImageOfPage: `${ORIGIN}/assets/og.jpg` },
+  { '@type': 'WebPage', '@id': `${url(l)}#webpage`, url: url(l), name: pg.title, description: pg.desc, inLanguage: l, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` }, primaryImageOfPage: `${ORIGIN}/assets/og.jpg` },
+  ...(k ? [{ '@type': 'BreadcrumbList', '@id': `${url(l)}#yol`, itemListElement: [['DIG', `${ORIGIN}/${yol[l]}`], [pg.ad, url(l)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
+  ...(pg.o ? [{ '@type': 'Service', '@id': `${url(l)}#hizmet`, name: pg.ad, serviceType: pg.ad, description: pg.desc, url: url(l), provider: { '@id': `${ORIGIN}/#org` }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }] }] : []),
 ] });
-for (const [l, t] of Object.entries(M)) {
-  const b = l === 'tr' ? '' : '../';
+// k boşsa ana sayfa, doluysa sayfalar.mjs içindeki sayfa
+for (const [l, t] of Object.entries(M)) for (const k of ['', ...Object.keys(S)]) {
+  const b = (l === 'tr' ? '' : '../') + (k ? '../' : '');
+  const pg = k ? S[k][l] : t;
+  const ev = k ? `${b}${yol[l]}` : ''; // ana sayfa bölümlerine giden bağlantıların başı
+  const alt = (x) => `${b}${yol[l]}${S[x].yol[l]}/`;
   const a = `${b}assets/`;
   const dis = (href, ad, neyin) => `<a class="git" href="${href}" target="_blank" rel="noopener" aria-label="${e(`${ad}: ${neyin}`)}">${e(ad)}</a>`;
   const git = (k) => LINK[k] ? dis(LINK[k], k === 'resto' ? t.dene : t.ac, t.is[k][0]) : KOD[k] ? dis(KOD[k], t.kod, t.is[k][0]) : '';
@@ -55,41 +62,13 @@ for (const [l, t] of Object.entries(M)) {
   const pano = (k, c, ic) => `<article class="pano ${c}" id="is-${k}" ${pan(k)}><div class="yazi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div><div class="ekran${k === 'tscan' ? ' tel3' : ''}">${ic || uzun(k, k === 'sirac' ? 1424 : 1200, boy[k], t.is[k][0])}</div></article>`;
   const kucuk = ([k, w, h]) => `<article class="kart" id="is-${k}" ${pan(k)}>${uzun(k, w, h, t.is[k][0])}<div class="bilgi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div></article>`;
   const ornek = ([k, n]) => `<li><div class="asili"><a class="kart" draggable="false" ${pan(k)} href="${DEMO}${k}/" target="_blank" rel="noopener">${uzun(`o-${k}`, 640, 1720)}<div class="bilgi"><h3>${e(n)}</h3><span class="git">${e(t.ac)}</span></div></a></div></li>`;
-  const url = (x) => `${ORIGIN}/${yol[x]}`;
+  const url = (x) => `${ORIGIN}/${yol[x]}${k ? `${S[k].yol[x]}/` : ''}`;
   const seo = ORIGIN ? `<link rel="canonical" href="${url(l)}">
 ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${url('tr')}">
 <meta property="og:url" content="${url(l)}"><meta property="og:image" content="${ORIGIN}/assets/og.jpg?${V}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify(bilgi(l, t, url)).replace(/</g, "\\u003c")}</script>` : '<meta name="robots" content="noindex">';
-  const html = `<!doctype html>
-<!-- build.mjs üretir. Yazılar metin.mjs içinde. -->
-<html lang="${l}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(t.title)}</title>
-<meta name="description" content="${e(t.desc)}">
-<meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="DIG Yazılım">
-${seo}
-<meta name="theme-color" content="#F4F1EA">
-<link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
-<link rel="icon" href="${a}ikon-96.png" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="${a}ikon-180.png">
-<script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('oynar')</script>
-<link rel="preload" href="${a}font/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${b}style.css?${V}">
-</head>
-<body>
-<a class="skip" href="#icerik">${e(t.skip)}</a>
-<header class="ust">
-  <a class="logo" href="#icerik" aria-label="DIG">${mark}</a>
-  <nav id="menu" aria-label="${e(t.menu)}">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a class="btn acik" href="#iletisim">${e(t.cta)}</a></nav>
-  <div class="sag"><div class="dil" role="group" aria-label="${e(t.dil)}">${Object.keys(M).map((x) => `<a href="${b}${yol[x]}index.html" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('')}</div>
-  <a class="btn koyu" href="#iletisim">${e(t.cta)}</a>
-  <button class="ac" type="button" aria-expanded="false" aria-controls="menu"><i></i>${e(t.mn)}</button></div>
-</header>
-<main id="icerik">
-<section class="film" data-kare="${b}assets/film/" data-v="${V}">
+<script type="application/ld+json">${JSON.stringify(bilgi(l, t, url, pg, k)).replace(/</g, "\\u003c")}</script>` : '<meta name="robots" content="noindex">';
+  const ana = `<section class="film" data-kare="${b}assets/film/" data-v="${V}">
   <span class="durak" id="ad"></span>
   <div class="sabit">
     <img class="ilk" src="${a}film/son.webp?${V}" width="1280" height="720" alt="${e(t.filmAlt)}" fetchpriority="high">
@@ -110,6 +89,10 @@ ${seo}
     <h2>${e(t.adT)}</h2>
     <a class="btn koyu" href="#isler">${e(t.gor)}</a>
   </div>
+</section>
+<section class="kime">
+  <h2>${e(t.kiT)}</h2>
+  <ul>${['otel', 'okul', 'restoran'].map((x) => `<li><a href="${alt(x)}" ${pan({ otel: 'otel', okul: 'sirac', restoran: 'restoran' }[x])}><h3>${e(S[x][l].ad)}</h3><p>${e(S[x][l].kisa)}</p></a></li>`).join('')}</ul>
 </section>
 <section class="isler" id="isler">
   <h2>${e(t.isT)}</h2>
@@ -136,11 +119,47 @@ ${seo}
   <div><h2>Ahmed Farah Mohamed</h2>${t.kuP.map((p) => `<p>${e(p)}</p>`).join('')}<p>${e(t.kuL)}: <a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></p>
   <h3>${e(t.sT)}</h3>${t.s.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${e(c)}</p></details>`).join('')}</div>
 </section>
-<section class="iletisim" id="iletisim">
+`;
+  const kap = k && S[k].kap;
+  const ust = !k ? '' : kap ? `<section class="kapak" ${pan(kap[0])}><div><h1>${e(pg.h1)}</h1><p>${e(pg.p)}</p><div class="dug"><a class="btn koyu" href="#iletisim">${e(t.cta)}</a>${LINK[kap[0]] ? dis(LINK[kap[0]], kap[0] === 'resto' ? t.dene : t.ac, t.is[kap[0]][0]) : ''}</div></div><img src="${a}${kap[0]}.webp" width="${kap[1]}" height="${kap[2]}" alt="${e(pg.alt)}" fetchpriority="high"></section>
+<section class="neler"><h2>${e(pg.oT)}</h2><dl>${pg.o.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${e(p)}</dd></div>`).join('')}</dl></section>
+<section class="benzer"><h2>${e(pg.iT)}</h2><p>${e(pg.iP)}</p><div class="diger">${(S[k].is || []).map(kucuk).join('')}${(S[k].ornek || []).map((x) => `<article class="kart" ${pan(x)}>${uzun(`o-${x}`, 640, 1720, t.or[x])}<div class="bilgi"><h3>${e(t.or[x])}</h3>${dis(`${DEMO}${x}/`, t.ac, t.or[x])}</div></article>`).join('')}</div></section>
+<section class="sorular"><h2>${e(t.sT)}</h2><div>${pg.s.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${e(c)}</p></details>`).join('')}</div></section>
+` : `<section class="kapak yalin"><div><h1>${e(pg.h1)}</h1><p>${e(pg.p)}</p></div><ul><li>WhatsApp<a href="${WA}" target="_blank" rel="noopener">+90 541 626 4074</a></li><li>${e(t.tel[0])}<a href="tel:+905416264074">+90 541 626 4074</a></li><li>${e(t.tel[1])}<a href="tel:+252907554481">+252 90 755 4481</a></li><li>Instagram<a href="${INSTA}" target="_blank" rel="noopener">dig.yazilim</a></li></ul></section>
+`;
+  const html = `<!doctype html>
+<!-- build.mjs üretir. Yazılar metin.mjs içinde. -->
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(pg.title)}</title>
+<meta name="description" content="${e(pg.desc)}">
+<meta property="og:title" content="${e(pg.title)}"><meta property="og:description" content="${e(pg.desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="DIG Yazılım">
+${seo}
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
+<link rel="icon" href="${a}ikon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="${a}ikon-180.png">
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('oynar')</script>
+<link rel="preload" href="${a}font/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${b}style.css?${V}">
+</head>
+<body>
+<a class="skip" href="#icerik">${e(t.skip)}</a>
+<header class="ust">
+  <a class="logo" href="${ev || '#icerik'}" aria-label="DIG">${mark}</a>
+  <nav id="menu" aria-label="${e(t.menu)}">${t.nav.map(([i, n]) => `<a href="${ev}#${i}">${e(n)}</a>`).join('')}<a class="btn acik" href="#iletisim">${e(t.cta)}</a></nav>
+  <div class="sag"><div class="dil" role="group" aria-label="${e(t.dil)}">${Object.keys(M).map((x) => `<a href="${`${b}${yol[x]}${k ? `${S[k].yol[x]}/` : ''}` || './'}" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('')}</div>
+  <a class="btn koyu" href="#iletisim">${e(t.cta)}</a>
+  <button class="ac" type="button" aria-expanded="false" aria-controls="menu"><i></i>${e(t.mn)}</button></div>
+</header>
+<main id="icerik">
+${k ? ust : ana}<section class="iletisim" id="iletisim">
   <div><h2>${e(t.iT)}</h2><p>${e(t.iP)}</p>
-  <p class="tel">${e(t.tel[0])}<a href="tel:+905416264074">+90 541 626 4074</a></p><p class="tel">${e(t.tel[1])}<a href="tel:+252907554481">+252 90 755 4481</a></p></div>
+  ${k === 'iletisim' ? '' : `<p class="tel">${e(t.tel[0])}<a href="tel:+905416264074">+90 541 626 4074</a></p><p class="tel">${e(t.tel[1])}<a href="tel:+252907554481">+252 90 755 4481</a></p>`}</div>
   <form id="form" novalidate data-wa="${WA}" data-m="${e(t.f.m)}" data-hata="${e(t.f.hata)}">
-    <fieldset class="tam"><legend>${e(t.f.tur)}</legend><div class="secim">${t.f.t.map((x, i) => `<label style="--p:${Object.values(P)[(i * 5 + 2) % 12][0]};--y:${Object.values(P)[(i * 5 + 2) % 12][1]}"><input type="radio" name="tur" value="${e(x)}"${i ? '' : ' checked'}><span>${e(x)}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="tam"><legend>${e(t.f.tur)}</legend><div class="secim">${t.f.t.map((x, i) => `<label style="--p:${Object.values(P)[(i * 5 + 2) % 12][0]};--y:${Object.values(P)[(i * 5 + 2) % 12][1]}"><input type="radio" name="tur" value="${e(x)}"${i === (k ? S[k].tur : 0) ? ' checked' : ''}><span>${e(x)}</span></label>`).join('')}</div></fieldset>
     <label class="tam">${e(t.f.ad)}<input name="ad" autocomplete="name" required aria-describedby="hata"></label>
     
     <label class="tam">${e(t.f.not)}<textarea name="not" rows="4"></textarea></label>
@@ -153,8 +172,8 @@ ${seo}
 <div class="dip">
   <div class="soz"><p>${e(t.h1)}</p><a class="btn acik" href="${WA}" target="_blank" rel="noopener">${e(t.alt.yaz)}</a></div>
   <div><h3>${e(t.alt.ilet)}</h3><ul><li><a href="tel:+905416264074">+90 541 626 4074</a> <small>${e(t.tel[0])}</small></li><li><a href="tel:+252907554481">+252 90 755 4481</a> <small>${e(t.tel[1])}</small></li><li><a href="${INSTA}" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></li><li><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></li></ul></div>
-  <nav aria-label="${e(t.menu)} 2"><h3>DIG</h3><ul>${t.nav.map(([i, n]) => `<li><a href="#${i}">${e(n)}</a></li>`).join('')}<li><a href="#oyun">${e(t.harf[2])}</a></li></ul></nav>
-  <div><h3>${e(t.nav[2][1])}</h3><ul>${['otel', 'restoran', 'e-ticaret', 'klinik', 'emlak'].map((k) => `<li><a href="${DEMO}${k}/" target="_blank" rel="noopener">${e(t.or[k])}</a></li>`).join('')}</ul></div>
+  <nav aria-label="${e(t.menu)} 2"><h3>DIG</h3><ul>${t.nav.map(([i, n]) => `<li><a href="${ev}#${i}">${e(n)}</a></li>`).join('')}<li><a href="${ev}#oyun">${e(t.harf[2])}</a></li></ul></nav>
+  <nav aria-label="${e(t.hizT)}"><h3>${e(t.hizT)}</h3><ul>${Object.keys(S).map((x) => `<li><a href="${alt(x)}"${x === k ? ' aria-current="page"' : ''}>${e(S[x][l].ad)}</a></li>`).join('')}</ul></nav>
 </div>
 <div class="santiye" aria-hidden="true"><div class="sahne">
 ${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="pan" tabindex="-1" href="${DEMO}${k}/" target="_blank" rel="noopener"><img loading="lazy" src="${a}o-${k}.webp" width="640" height="1720" alt=""></a>`).join('')}
@@ -163,17 +182,17 @@ ${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="
 <div class="toprak"><p>© 2026 DIG</p><p>Data • Intelligence • Games</p><a href="#icerik">${e(t.alt.yukari)}</a></div>
 </footer>
 <script src="${b}app.js?${V}"></script>
-<script src="${b}oyun.js?${V}"></script>
-</body>
+${k ? '' : `<script src="${b}oyun.js?${V}"></script>\n`}</body>
 </html>
 `;
-  mkdirSync(`docs/${yol[l]}`, { recursive: true });
-  writeFileSync(`docs/${yol[l]}index.html`, html);
+  const yer = `docs/${yol[l]}${k ? `${S[k].yol[l]}/` : ''}`;
+  mkdirSync(yer, { recursive: true });
+  writeFileSync(`${yer}index.html`, html);
 }
 writeFileSync('docs/assets/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#0B1215" d="M10 0H64V54L54 64H0V10Z"/><path fill="#F4F1EA" d="M11 9H32A23 23 0 0 1 32 55H11Z"/><path fill="#74777B" d="M22 17H29.500V49L22 40Z"/><path fill="#2C3237" d="M29.500 17H37V40L29.500 49Z"/></svg>');
 for (const [ad, yazi, sol, sag] of [['dig-logo', O, '#74777B', '#3F454A'], ['dig-logo-acik', N, '#C9C5BB', '#96938B']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
 if (ORIGIN) {
-  writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${Object.values(yol).map((y) => `<url><loc>${ORIGIN}/${y}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${Object.entries(yol).map(([d, z]) => `<xhtml:link rel="alternate" hreflang="${d}" href="${ORIGIN}/${z}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/"/></url>`).join('')}</urlset>\n`);
+  writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['', ...Object.keys(S)].flatMap((k) => { const y = Object.keys(yol).map((d) => [d, `${ORIGIN}/${yol[d]}${k ? `${S[k].yol[d]}/` : ''}`]); return y.map(([, u]) => `<url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${y.map(([d, z]) => `<xhtml:link rel="alternate" hreflang="${d}" href="${z}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${y[0][1]}"/></url>`); }).join('')}</urlset>\n`);
   writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 }
 console.log('tamam');
