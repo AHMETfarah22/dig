@@ -1,6 +1,6 @@
 # DIG
 
-Data • Intelligence • Games. Şirket sitesi: <https://ahmetfarah22.github.io/dig/>
+Data • Intelligence • Games. Şirket sitesi: <https://dıg.com> (teknik adı xn--dg-hpa.com, DNS Bulutova'da)
 
 - Yazılar (Türkçe, İngilizce, Somalice): `metin.mjs`
 - Sayfayı üretmek için: `node build.mjs` (çıktı `docs/` klasörüne yazılır)
