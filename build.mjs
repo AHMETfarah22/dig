@@ -4,7 +4,7 @@ import M from './metin.mjs';
 const V = Date.now().toString(36); // tarayıcı eski dosyayı göstermesin diye
 const ORIGIN = 'https://xn--dg-hpa.com'; // dıg.com (noktasız ı) alan adının teknik yazılışı. Değişirse docs/CNAME de değişmeli.
 const WA = 'https://wa.me/905416264074';
-const INSTA = 'https://www.instagram.com/akram126131/'; // DIG hesabı. Kullanıcı adı değişirse burası da değişir.
+const INSTA = 'https://www.instagram.com/dig.yazilim/'; // DIG hesabı. Kullanıcı adı değişirse burası da değişir.
 const DEMO = 'https://ahmetfarah22.github.io/ornek-siteler/';
 const LINK = { sark: 'https://sarkkosesi.online/', sirac: 'https://18martsirackoleji.k12.tr/', faro: 'https://ahmetfarah22.github.io/faroperfom/', marifet: 'https://ahmetfarah22.github.io/Yamek-listy/', mode: 'https://modeacademy.tr/', studio: 'https://modeacademy.com.tr/', resto: 'https://ahmetfarah22.github.io/FARO-RESTUREND-AND-COFFE/' };
 const KOD = { tscan: 'https://github.com/AHMETfarah22/qr_cd' };
