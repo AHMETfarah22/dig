@@ -4,7 +4,7 @@
   if (!tuval) return;
   const c = tuval.getContext('2d'), durum = document.getElementById('oyun-durum'), yeni = document.getElementById('oyun-yeni');
   const X = 9, Y = 8, U = 80, ELMAS = 6, TAS = 11;
-  const R = { gok: '#F0E6FB', gunes: '#A97BDB', cim: '#A97BDB', toprak: ['#54298F', '#432078', '#331762'], benek: '#7547B3', tunel: '#12062A', tas: '#8D7BA8', tas2: '#6B5A87', elmas: '#F0E6FB', elmas2: '#B57BF2', govde: '#D3B1FF', koyu: '#1B0B36' };
+  const R = { gok: '#F4F1EA', gunes: '#FF5A4E', cim: '#FF5A4E', toprak: ['#333B61', '#262D4D', '#1B203A'], benek: '#4A5480', tunel: '#0B0E1C', tas: '#8E95AE', tas2: '#6A718C', elmas: '#F4F1EA', elmas2: '#FF5A4E', govde: '#FF5A4E', koyu: '#14182D' };
   let harita, ben, hamle, alinan, yol = [], sayac;
   const k = (x, y) => y * X + x;
   const komsu = ([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && a < X && b >= 0 && b < Y && harita[k(a, b)] !== 'tas');

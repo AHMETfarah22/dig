@@ -1,6 +1,7 @@
 // node build.mjs  ->  docs/ klasörünü üretir
 import { writeFileSync, mkdirSync } from 'node:fs';
 import M from './metin.mjs';
+const V = Date.now().toString(36); // tarayıcı eski dosyayı göstermesin diye
 const ORIGIN = 'https://ahmetfarah22.github.io/dig'; // Kendi alan adınız olunca burayı değiştirin (sonunda / yok). Boş bırakılırsa site Google'a kapanır.
 const WA = 'https://wa.me/905416264074';
 const DEMO = 'https://ahmetfarah22.github.io/ornek-siteler/';
@@ -14,19 +15,19 @@ const HARF = [
   ['G', 'M1290 0H1030A200 200 0 0 0 1030 400H1290V176H1062A38 38 0 0 1 1062 100H1238Z', 830, 460, 'h-g', 'oyun', 82.2],
 ];
 // Harflerin içindeki hareketli sahneler
-const el = (x, y, c) => `<g class="elmas ${c}" transform="translate(${x} ${y})"><path fill="#F0E6FB" d="M-13-14H13L21-4 0 18-21-4Z"/><path fill="#B57BF2" d="M-21-4H21L0 18Z"/><path fill="#F0E6FB" d="M-8-4H8L0 18Z"/></g>`;
-const ta = (x, y) => `<g transform="translate(${x} ${y})"><path fill="#8D7BA8" d="M-18-7-6-19 12-17 20-2 15 16-10 18-20 8Z"/><path fill="#6B5A87" d="M-20 8-6 5 15 16-10 18Z"/></g>`;
+const el = (x, y, c) => `<g class="elmas ${c}" transform="translate(${x} ${y})"><path fill="#F4F1EA" d="M-13-14H13L21-4 0 18-21-4Z"/><path fill="#FF5A4E" d="M-21-4H21L0 18Z"/><path fill="#F4F1EA" d="M-8-4H8L0 18Z"/></g>`;
+const ta = (x, y) => `<g transform="translate(${x} ${y})"><path fill="#8E95AE" d="M-18-7-6-19 12-17 20-2 15 16-10 18-20 8Z"/><path fill="#6A718C" d="M-20 8-6 5 15 16-10 18Z"/></g>`;
 const SAHNE = [
   (a) => `<image href="${a}h-d.webp" width="560" height="400"/><image class="ada" href="${a}h-ada.webp" x="283" y="91" width="219" height="277"/>`,
   (a) => `<g class="ekranlar">${['focus', 'quest', 'stats', 'focus'].map((n, i) => `<image href="${a}tscan-${n}.webp" x="600" y="${i * 400}" width="190" height="400" preserveAspectRatio="xMidYMin slice"/>`).join('')}</g>`,
-  () => `<g transform="translate(830 0)"><path fill="#F0E6FB" d="M0 0H460V64H0Z"/><circle cx="300" cy="34" r="16" fill="#A97BDB"/><path fill="#54298F" d="M0 60H460V180H0Z"/><path fill="#432078" d="M0 180H460V290H0Z"/><path fill="#331762" d="M0 290H460V400H0Z"/><path fill="#A97BDB" d="M0 60H460V67H0Z"/>${Array.from({ length: 70 }, (_, i) => `<path fill="#7547B3" d="M${(i * 97) % 452} ${80 + (i * 61) % 312}h6v6h-6z"/>`).join('')}
+  () => `<g transform="translate(830 0)"><path fill="#F4F1EA" d="M0 0H460V64H0Z"/><circle cx="300" cy="34" r="16" fill="#FF5A4E"/><path fill="#333B61" d="M0 60H460V180H0Z"/><path fill="#262D4D" d="M0 180H460V290H0Z"/><path fill="#1B203A" d="M0 290H460V400H0Z"/><path fill="#FF5A4E" d="M0 60H460V67H0Z"/>${Array.from({ length: 70 }, (_, i) => `<path fill="#4A5480" d="M${(i * 97) % 452} ${80 + (i * 61) % 312}h6v6h-6z"/>`).join('')}
     ${ta(150, 172)}${ta(340, 246)}${ta(150, 300)}${ta(250, 372)}${el(152, 108, '')}${el(60, 290, '')}${el(415, 268, '')}${ta(425, 366)}
     <path class="tunel" d="M90 60V230H250V330H365"/>${el(90, 165, 'e1')}${el(250, 230, 'e2')}${el(365, 330, 'e3')}
-    <g class="kazici"><path fill="#F0E6FB" d="M-13 18H13L0 34Z"/><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#A97BDB"/><rect x="-13" y="-11" width="26" height="15" rx="6" fill="#F0E6FB"/><circle cx="-5" cy="-3" r="3" fill="#1B0B36"/><circle cx="6" cy="-3" r="3" fill="#1B0B36"/></g></g>`,
+    <g class="kazici"><path fill="#F4F1EA" d="M-13 18H13L0 34Z"/><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#FF5A4E"/><rect x="-13" y="-11" width="26" height="15" rx="6" fill="#F4F1EA"/><circle cx="-5" cy="-3" r="3" fill="#14182D"/><circle cx="6" cy="-3" r="3" fill="#14182D"/></g></g>`,
 ];
 // Logo: yalnız isim. I harfi yerin altına iner (dig = kazmak).
 const logo = (yazi, sol, sag) => `<path fill="${yazi}" fill-rule="evenodd" d="M0 0H52A50 50 0 0 1 52 100H0ZM29 27V73H50A23 23 0 0 0 50 27ZM267 0H213A50 50 0 0 0 213 100H267V43H217V66H239V73H215A23 23 0 0 1 215 27H251Z"/><path fill="${sol}" d="M118 0H132.500V134L118 112Z"/><path fill="${sag}" d="M132.500 0H147V112L132.500 134Z"/>`;
-const mark = `<svg viewBox="0 0 267 134" aria-hidden="true">${logo('currentColor', '#D3B1FF', '#A56BEA')}</svg>`;
+const mark = `<svg viewBox="0 0 267 134" aria-hidden="true">${logo('currentColor', '#FF7468', '#F0483B')}</svg>`;
 const yol = { tr: '', en: 'en/', so: 'so/' };
 for (const [l, t] of Object.entries(M)) {
   const b = l === 'tr' ? '' : '../';
@@ -54,9 +55,9 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 <meta name="description" content="${e(t.desc)}">
 <meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.desc)}"><meta property="og:type" content="website">
 ${seo}
-<meta name="theme-color" content="#1B0B36">
-<link rel="icon" href="${a}icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${b}style.css">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
+<link rel="stylesheet" href="${b}style.css?${V}">
 </head>
 <body>
 <a class="skip" href="#icerik">${e(t.skip)}</a>
@@ -68,7 +69,7 @@ ${seo}
 </header>
 <main id="icerik">
 <section class="acilis">
-  <svg class="yuzey" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path fill="#B78CE5" d="M0 0H420L250 330 0 210Z"/><path fill="#9F70D3" d="M420 0H820L640 410 250 330Z"/><path fill="#BE97EA" d="M820 0H1200V260L640 410Z"/><path fill="#A97BDB" d="M0 210 250 330 170 700H0Z"/><path fill="#B589E4" d="M250 330 640 410 760 700H170Z"/><path fill="#A274D6" d="M640 410 1200 260V700H760Z"/></svg>
+  <svg class="yuzey" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path fill="#FF6E62" d="M0 0H420L250 330 0 210Z"/><path fill="#F74F43" d="M420 0H820L640 410 250 330Z"/><path fill="#FF7D72" d="M820 0H1200V260L640 410Z"/><path fill="#FF5A4E" d="M0 210 250 330 170 700H0Z"/><path fill="#FF675B" d="M250 330 640 410 760 700H170Z"/><path fill="#FA5347" d="M640 410 1200 260V700H760Z"/></svg>
   <svg class="harfler" viewBox="0 0 1290 400" role="group" aria-label="DIG: Data • Intelligence • Games">
     <defs>${HARF.map((h) => `<clipPath id="k${h[0]}"><path clip-rule="evenodd" d="${h[1]}"/></clipPath>`).join('')}</defs>
     ${HARF.map((h, i) => `<a href="#${h[5]}" aria-label="${h[0]}, ${t.ad[i][0]}: ${e(t.harf[i])}"><path class="g" fill-rule="evenodd" d="${h[1]}"/><g clip-path="url(#k${h[0]})"><g class="ic">${SAHNE[i](a)}</g></g><rect class="alan" x="${h[2]}" y="0" width="${h[3]}" height="400"/></a>`).join('\n    ')}
@@ -82,11 +83,11 @@ ${seo}
 <section class="isler" id="isler">
   <h2>${e(t.isT)}</h2>
   <div class="yigin">
-    ${pano('mode', 'lavanta')}
-    ${pano('resto', 'ametist')}
-    ${pano('sark', 'mor')}
-    ${pano('sirac', 'ametist')}
-    ${pano('tscan', 'lavanta', ['quest', 'focus', 'stats'].map((x) => `<img loading="lazy" src="${a}tscan-${x}.webp" width="560" height="1146" alt="${x === 'focus' ? 'TScan' : ''}">`).join(''))}
+    ${pano('mode', 'kum')}
+    ${pano('resto', 'mercan')}
+    ${pano('sark', 'kum')}
+    ${pano('sirac', 'gece')}
+    ${pano('tscan', 'mercan', ['quest', 'focus', 'stats'].map((x) => `<img loading="lazy" src="${a}tscan-${x}.webp" width="560" height="1146" alt="${x === 'focus' ? 'TScan' : ''}">`).join(''))}
   </div>
   <div class="diger">${[['studio', 860, 2217], ['pms', 1280, 800], ['faro', 860, 537], ['marifet', 860, 1768]].map(kucuk).join('')}</div>
 </section>
@@ -104,7 +105,7 @@ ${seo}
 </section>
 <section class="surec"><h2>${e(t.suT)}</h2><ol>${t.su.map(([h, p]) => `<li><h3>${e(h)}</h3><p>${e(p)}</p></li>`).join('')}</ol></section>
 <section class="kurucu" id="kurucu">
-  <img loading="lazy" src="${a}kurucu.webp" width="937" height="1024" alt="Ahmed Farah Mohamed">
+  <img loading="lazy" src="${a}kurucu.webp?${V}" width="937" height="1024" alt="Ahmed Farah Mohamed">
   <div><h2>Ahmed Farah Mohamed</h2>${t.kuP.map((p) => `<p>${e(p)}</p>`).join('')}<p>${e(t.kuL)}: <a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></p>
   <h3>${e(t.sT)}</h3>${t.s.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${e(c)}</p></details>`).join('')}</div>
 </section>
@@ -121,16 +122,16 @@ ${seo}
 </section>
 </main>
 <footer>${mark}<p>Data • Intelligence • Games</p><nav aria-label="${e(t.menu)} 2">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a href="https://www.instagram.com/ahmett_kr12/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/AHMETfarah22" target="_blank" rel="noopener">GitHub</a></nav><p>© 2026 DIG</p></footer>
-<script src="${b}app.js"></script>
-<script src="${b}oyun.js"></script>
+<script src="${b}app.js?${V}"></script>
+<script src="${b}oyun.js?${V}"></script>
 </body>
 </html>
 `;
   mkdirSync(`docs/${yol[l]}`, { recursive: true });
   writeFileSync(`docs/${yol[l]}index.html`, html);
 }
-writeFileSync('docs/assets/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#1B0B36" d="M10 0H64V54L54 64H0V10Z"/><path fill="#F0E6FB" d="M11 9H32A23 23 0 0 1 32 55H11Z"/><path fill="#9A5FE0" d="M22 17H29.500V49L22 40Z"/><path fill="#6B32B5" d="M29.500 17H37V40L29.500 49Z"/></svg>');
-for (const [ad, yazi, sol, sag] of [['dig-logo', '#1B0B36', '#9A5FE0', '#7A3FC4'], ['dig-logo-acik', '#F0E6FB', '#D3B1FF', '#A56BEA']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
+writeFileSync('docs/assets/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#14182D" d="M10 0H64V54L54 64H0V10Z"/><path fill="#F4F1EA" d="M11 9H32A23 23 0 0 1 32 55H11Z"/><path fill="#FF7468" d="M22 17H29.500V49L22 40Z"/><path fill="#E63F33" d="M29.500 17H37V40L29.500 49Z"/></svg>');
+for (const [ad, yazi, sol, sag] of [['dig-logo', '#14182D', '#FF7468', '#F0483B'], ['dig-logo-acik', '#F4F1EA', '#FF7468', '#F0483B']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
 if (ORIGIN) {
   writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.values(yol).map((y) => `<url><loc>${ORIGIN}/${y}</loc></url>`).join('')}</urlset>\n`);
   writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
