@@ -108,3 +108,17 @@ form.addEventListener('submit', (o) => {
   const m = form.dataset.m.replace('{ad}', () => ad).replace('{tur}', () => f.tur.value) + (not ? '\n' + not : '');
   window.open(`${form.dataset.wa}?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
 });
+// Menü: dar ekranda açılır panel; geniş ekranda bulunduğunuz bölümün altı çizilir
+const ac = document.querySelector('.ac'), menu = document.getElementById('menu'), dar = matchMedia('(max-width: 1240px)');
+const menuYap = (acik) => {
+  ac.setAttribute('aria-expanded', acik);
+  document.documentElement.classList.toggle('menu-acik', acik);
+  document.querySelectorAll('main, footer').forEach((x) => { x.inert = acik; });
+};
+ac.addEventListener('click', () => menuYap(ac.getAttribute('aria-expanded') !== 'true'));
+document.querySelector('.ust').addEventListener('click', (o) => { if (o.target.closest('a')) menuYap(false); });
+addEventListener('keydown', (o) => { if (o.key === 'Escape' && ac.getAttribute('aria-expanded') === 'true') { menuYap(false); ac.focus(); } });
+dar.addEventListener('change', () => menuYap(false));
+const bolum = [...menu.querySelectorAll('a:not(.btn)')].map((x) => [x, document.querySelector(x.hash).closest('section')]);
+const goz2 = new IntersectionObserver((l) => l.forEach((x) => bolum.forEach(([m, b]) => { if (b === x.target) x.isIntersecting ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'); })), { rootMargin: '-45% 0px -54% 0px' });
+bolum.forEach(([, b]) => goz2.observe(b));

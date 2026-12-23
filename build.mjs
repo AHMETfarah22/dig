@@ -74,9 +74,10 @@ ${seo}
 <a class="skip" href="#icerik">${e(t.skip)}</a>
 <header class="ust">
   <a class="logo" href="#icerik" aria-label="DIG">${mark}</a>
-  <nav aria-label="${e(t.menu)}">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}</nav>
-  <div class="dil" role="group" aria-label="${e(t.dil)}">${Object.keys(M).map((x) => `<a href="${b}${yol[x]}index.html" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('')}</div>
+  <nav id="menu" aria-label="${e(t.menu)}">${t.nav.map(([i, n]) => `<a href="#${i}">${e(n)}</a>`).join('')}<a class="btn acik" href="#iletisim">${e(t.cta)}</a></nav>
+  <div class="sag"><div class="dil" role="group" aria-label="${e(t.dil)}">${Object.keys(M).map((x) => `<a href="${b}${yol[x]}index.html" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('')}</div>
   <a class="btn koyu" href="#iletisim">${e(t.cta)}</a>
+  <button class="ac" type="button" aria-expanded="false" aria-controls="menu"><i></i>${e(t.mn)}</button></div>
 </header>
 <main id="icerik">
 <section class="film" data-kare="${b}assets/film/" data-v="${V}">
@@ -146,7 +147,7 @@ ${seo}
   <nav aria-label="${e(t.menu)} 2"><h3>DIG</h3><ul>${t.nav.map(([i, n]) => `<li><a href="#${i}">${e(n)}</a></li>`).join('')}<li><a href="#oyun">${e(t.harf[2])}</a></li></ul></nav>
   <div><h3>${e(t.nav[2][1])}</h3><ul>${['otel', 'restoran', 'e-ticaret', 'klinik', 'emlak'].map((k) => `<li><a href="${DEMO}${k}/" target="_blank" rel="noopener">${e(t.or[k])}</a></li>`).join('')}</ul></div>
 </div>
-<div class="gece" aria-hidden="true"><div class="sahne">
+<div class="santiye" aria-hidden="true"><div class="sahne">
 ${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="pan" tabindex="-1" href="${DEMO}${k}/" target="_blank" rel="noopener"><img loading="lazy" src="${a}o-${k}.webp" width="640" height="1720" alt=""></a>`).join('')}
 <picture><source media="(max-width: 700px)" srcset="${a}film/gece-dik.webp" width="1080" height="1920"><img loading="lazy" src="${a}film/gece.webp" width="2000" height="1125" alt=""></picture>
 </div></div>
