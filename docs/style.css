@@ -323,5 +323,5 @@ footer { position: relative; background: var(--gece); color: var(--inci); border
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 /* Dik ekranda (telefon) dik film oynar; bu resimler video gelene kadar görünür */
-.oynar .sabit { background: url(assets/film/ilk.webp) center / cover; }
-@media (max-aspect-ratio: 1/1) { .oynar .sabit { background-image: url(assets/film/ilk-dik.webp); } }
+.oynar .sabit { background: url(assets/film/ilk.webp?2) center / cover; }
+@media (max-aspect-ratio: 1/1) { .oynar .sabit { background-image: url(assets/film/ilk-dik.webp?2); } }

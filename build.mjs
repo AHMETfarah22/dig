@@ -52,7 +52,7 @@ for (const [l, t] of Object.entries(M)) {
   const seo = ORIGIN ? `<link rel="canonical" href="${url(l)}">
 ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${url('tr')}">
-<meta property="og:url" content="${url(l)}"><meta property="og:image" content="${ORIGIN}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${url(l)}"><meta property="og:image" content="${ORIGIN}/assets/og.jpg?${V}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'DIG', alternateName: 'Data • Intelligence • Games', url: url('tr'), logo: `${ORIGIN}/assets/icon.svg`, founder: { '@type': 'Person', name: 'Ahmed Farah Mohamed', url: 'https://afmcoding.com/' }, areaServed: ['TR', 'SO'] })}</script>` : '<meta name="robots" content="noindex">';
   const html = `<!doctype html>
 <!-- build.mjs üretir. Yazılar metin.mjs içinde. -->
@@ -83,7 +83,7 @@ ${seo}
 <section class="film" data-kare="${b}assets/film/" data-v="${V}">
   <span class="durak" id="ad"></span>
   <div class="sabit">
-    <img class="ilk" src="${a}film/son.webp" width="1280" height="720" alt="${e(t.filmAlt)}" fetchpriority="high">
+    <img class="ilk" src="${a}film/son.webp?${V}" width="1280" height="720" alt="${e(t.filmAlt)}" fetchpriority="high">
     <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     <canvas aria-hidden="true"></canvas>
     <div class="bas"><h1>${e(t.h1)}</h1><a class="btn acik" href="#isler">${e(t.gor)}</a></div>
@@ -149,7 +149,7 @@ ${seo}
 </div>
 <div class="santiye" aria-hidden="true"><div class="sahne">
 ${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="pan" tabindex="-1" href="${DEMO}${k}/" target="_blank" rel="noopener"><img loading="lazy" src="${a}o-${k}.webp" width="640" height="1720" alt=""></a>`).join('')}
-<picture><source media="(max-width: 700px)" srcset="${a}film/gece-dik.webp" width="1080" height="1920"><img loading="lazy" src="${a}film/gece.webp" width="2000" height="1125" alt=""></picture>
+<picture><source media="(max-width: 700px)" srcset="${a}film/gece-dik.webp?${V}" width="1080" height="1920"><img loading="lazy" src="${a}film/gece.webp?${V}" width="2000" height="1125" alt=""></picture>
 </div></div>
 <div class="toprak"><p>© 2026 DIG</p><p>Data • Intelligence • Games</p><a href="#icerik">${e(t.alt.yukari)}</a></div>
 </footer>
