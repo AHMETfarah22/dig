@@ -65,6 +65,7 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 ${seo}
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('oynar')</script>
 <link rel="preload" href="${a}font/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}style.css?${V}">
 </head>
@@ -77,6 +78,16 @@ ${seo}
   <a class="btn koyu" href="#iletisim">${e(t.cta)}</a>
 </header>
 <main id="icerik">
+<section class="film" data-kare="${b}assets/film/" data-v="${V}">
+  <span class="durak" id="ad"></span>
+  <div class="sabit">
+    <img class="ilk" src="${a}film/son.webp" width="1280" height="720" alt="${e(t.filmAlt)}" fetchpriority="high">
+    <video muted playsinline preload="auto" poster="${a}film/ilk.webp" aria-hidden="true" tabindex="-1"></video>
+    <canvas aria-hidden="true"></canvas>
+    <div class="bas"><h1>${e(t.h1)}</h1><a class="btn acik" href="#isler">${e(t.gor)}</a></div>
+    <dl>${t.ad.map(([w, h, p]) => `<div><dt>${w}</dt><dd><h3>${e(h)}</h3><p>${e(p)}</p></dd></div>`).join('')}</dl>
+  </div>
+</section>
 <section class="acilis">
   <svg class="yuzey" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" fill-opacity=".45" d="M0 0H420L250 330 0 210Z"/><path fill="#0B1215" fill-opacity=".045" d="M420 0H820L640 410 250 330Z"/><path fill="#fff" fill-opacity=".7" d="M820 0H1200V260L640 410Z"/><path fill="#fff" fill-opacity=".3" d="M250 330 640 410 760 700H170Z"/><path fill="#0B1215" fill-opacity=".03" d="M640 410 1200 260V700H760Z"/></svg>
   <svg class="harfler" viewBox="0 0 1290 400" role="group" aria-label="DIG: Data • Intelligence • Games">
@@ -85,7 +96,7 @@ ${seo}
   </svg>
   <div class="acilim" aria-hidden="true">${HARF.map((h, i) => `<span style="left:${h[6]}%"><b>${t.ad[i][0]}</b>${e(t.harf[i])}</span>`).join('')}</div>
   <div class="alt">
-    <h1>${e(t.h1)}</h1>
+    <h2>${e(t.adT)}</h2>
     <a class="btn koyu" href="#isler">${e(t.gor)}</a>
   </div>
 </section>
@@ -99,10 +110,6 @@ ${seo}
     ${pano('tscan', 'kum', ['quest', 'focus', 'stats'].map((x) => `<img loading="lazy" src="${a}tscan-${x}.webp" width="560" height="1146" alt="${x === 'focus' ? 'TScan' : ''}">`).join(''))}
   </div>
   <div class="diger">${[['studio', 860, 2217], ['pms', 1280, 800], ['faro', 860, 537], ['marifet', 860, 1768]].map(kucuk).join('')}</div>
-</section>
-<section class="ad" id="ad" data-sahne="${b}sahne.js?${V}">
-  <div class="sabit"><canvas aria-hidden="true"></canvas><h2>${e(t.adT)}</h2>
-  <dl>${t.ad.map(([w, h, p]) => `<div><dt>${w}</dt><dd><h3>${e(h)}</h3><p>${e(p)}</p></dd></div>`).join('')}</dl></div>
 </section>
 <section class="oyun" id="oyun">
   <div><h2>${e(t.oy.T)}</h2><p>${e(t.oy.P)}</p><p id="oyun-durum" role="status" data-t="${e(t.oy.t)}" data-bitti="${e(t.oy.b)}"></p><button class="btn acik" id="oyun-yeni" type="button">${e(t.oy.y)}</button></div>

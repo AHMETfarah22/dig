@@ -19,16 +19,56 @@ if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion:
   const goz = new IntersectionObserver((l) => l.forEach((x) => x.target.classList.toggle('gez', x.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
   document.querySelectorAll('.kart, .pano').forEach((x) => goz.observe(x));
 }
-// 3D kazı sahnesi: yaklaşınca yüklenir. WebGL yoksa ya da az hareket istenmişse düz liste kalır.
-const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches, ad = document.getElementById('ad');
-const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
-if (webgl && !azHareket) {
-  ad.classList.add('uc');
-  new IntersectionObserver((l, g) => {
-    if (!l[0].isIntersecting) return;
-    g.disconnect();
-    import(new URL(ad.dataset.sahne, document.baseURI).href).then((m) => m.baslat(ad)).catch(() => ad.classList.remove('uc'));
-  }, { rootMargin: '1800px 0px' }).observe(ad);
+// Açılış filmi: video bir kez oynar; kaydırınca kareler tuvalde ilerler
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches, film = document.querySelector('.film');
+if (!azHareket) {
+  const video = film.querySelector('video'), tuval = film.querySelector('canvas'), kalem = tuval.getContext('2d', { alpha: false });
+  const bas = film.querySelector('.bas'), sozler = [...film.querySelectorAll('dl > div')];
+  const dik = matchMedia('(max-aspect-ratio: 1/1)').matches, adim = dik ? 2 : 1, KARE = 234, yol = film.dataset.kare;
+  // [kaydırma, kare]: yazı okunurken film yavaşlar
+  const CIZELGE = [[0, 0], [0.03, 1], [0.27, 46], [0.41, 65], [0.6, 122], [0.72, 145], [0.9, 216], [1, 233]], SOZ = [[0.255, 0.42], [0.55, 0.73], [0.85, 1.01]];
+  video.src = `${yol}kazi.mp4?${film.dataset.v}`; video.play().catch(() => {});
+  bas.classList.add('on');
+  const veri = [], resim = new Map(), bekleyen = new Set();
+  let P = 0, son = -1, gorunur = true, once = 0, calisiyor = false, duruyor = true;
+  // Önce seyrek kareler, sonra araları: yavaş internette de hemen akar
+  const sira = [];
+  for (const a of [16, 8, 4, 2, 1]) for (let i = 0; i < KARE; i += a) if (i % adim === 0 && !sira.includes(i)) sira.push(i);
+  const indir = async () => { while (sira.length) { const i = sira.shift(); try { const c = await fetch(`${yol}${dik ? 'k' : 'g'}/${String(i).padStart(3, '0')}.webp?${film.dataset.v}`); if (c.ok) { veri[i] = await c.blob(); son = -1; uyan(); } } catch { /* kare eksik kalırsa komşusu çizilir */ } } };
+  const yakin = (k) => { for (let u = 0; u < KARE; u++) { if (resim.has(k - u)) return k - u; if (resim.has(k + u)) return k + u; } return -1; };
+  function hazirla(k) {
+    for (const [i, r] of resim) if (Math.abs(i - k) > 26) { r.close(); resim.delete(i); }
+    for (let u = 0; u <= 14 && bekleyen.size < 4; u++) for (const i of [k + u, k - u]) if (veri[i] && !resim.has(i) && !bekleyen.has(i)) { bekleyen.add(i); createImageBitmap(veri[i]).then((r) => { resim.set(i, r); bekleyen.delete(i); son = -1; uyan(); }, () => bekleyen.delete(i)); }
+    if (yakin(k) < 0 || Math.abs(yakin(k) - k) > 14) { let e = -1; veri.forEach((v, i) => { if (v && (e < 0 || Math.abs(i - k) < Math.abs(e - k))) e = i; }); if (e >= 0 && !resim.has(e) && !bekleyen.has(e)) { bekleyen.add(e); createImageBitmap(veri[e]).then((r) => { resim.set(e, r); bekleyen.delete(e); son = -1; uyan(); }, () => bekleyen.delete(e)); } }
+  }
+  const boya = (r, saydam) => { const W = tuval.width, H = tuval.height, o = Math.max(W / r.width, H / r.height), w = r.width * o, h = r.height * o; kalem.globalAlpha = saydam; kalem.drawImage(r, (W - w) / 2, (H - h) / 2, w, h); };
+  function ciz() {
+    let n = 0; while (n < CIZELGE.length - 2 && P > CIZELGE[n + 1][0]) n++;
+    const [p0, k0] = CIZELGE[n], [p1, k1] = CIZELGE[n + 1], f = k0 + (k1 - k0) * Math.min(1, Math.max(0, (P - p0) / (p1 - p0)));
+    const alt = Math.floor(f / adim) * adim, ust = Math.min(KARE - adim, alt + adim);
+    hazirla(alt);
+    const a = yakin(alt);
+    const enYakin = f - alt > adim / 2 && resim.has(ust) ? ust : a;
+    if (a >= 0) { boya(resim.get(duruyor ? enYakin : a), 1); if (!duruyor && a === alt && resim.has(ust) && ust !== alt) boya(resim.get(ust), (f - alt) / adim); }
+    tuval.classList.toggle('on', a >= 0 && P > 0.004);
+    bas.classList.toggle('on', P < 0.05);
+    sozler.forEach((s, i) => s.classList.toggle('on', P > SOZ[i][0] && P < SOZ[i][1]));
+  }
+  const hedef = () => { const r = film.getBoundingClientRect(); return Math.min(1, Math.max(0, (74 - r.top) / (r.height - tuval.clientHeight))); };
+  const dongu = (z) => {
+    const dt = Math.min(0.05, (z - once) / 1000 || 0.016), h = hedef(); once = z;
+    P += (h - P) * (1 - Math.exp(-dt * 10)); if (Math.abs(h - P) < 0.0003) P = h;
+    if (P !== son || duruyor !== (P === h)) { son = P; duruyor = P === h; ciz(); }
+    if (gorunur && (P !== h || son === -1)) requestAnimationFrame(dongu); else calisiyor = false;
+  };
+  function uyan() { if (!calisiyor && gorunur) { calisiyor = true; once = performance.now(); requestAnimationFrame(dongu); } }
+  const boyut = () => { const o = Math.min(devicePixelRatio, dik ? 1.5 : 1.25); tuval.width = Math.round(tuval.clientWidth * o); tuval.height = Math.round(tuval.clientHeight * o); son = -1; uyan(); };
+  new ResizeObserver(boyut).observe(tuval); boyut();
+  addEventListener('scroll', uyan, { passive: true });
+  new IntersectionObserver(([x]) => { gorunur = x.isIntersecting; if (gorunur) uyan(); else { P = hedef(); } }).observe(film);
+  // Kareler, açılış videosu gelince iner
+  const basla = () => { if (basla.oldu) return; basla.oldu = true; for (let i = 0; i < 5; i++) indir(); };
+  video.addEventListener('canplaythrough', basla, { once: true }); addEventListener('scroll', basla, { once: true, passive: true }); setTimeout(basla, 2500);
 }
 // İpe asılı siteler: fareyle çekilir, hıza göre sallanır
 const ip = document.querySelector('.ip'), asili = [...ip.querySelectorAll('.asili')].map((el, i) => ({ el, a: 0, h: 0, k: 70 + (i * 37) % 40 }));

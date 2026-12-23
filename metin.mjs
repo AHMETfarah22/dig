@@ -13,7 +13,7 @@ tr: {
     ['Games', 'Oynatarak anlatırız', 'Tarayıcıda ve telefonda çalışan oyunlar yazıyoruz. Seviye ve rozet gibi oyun öğelerini uygulamalara da ekliyoruz; TScan’de ikisi de var.'],
   ],
   oy: { T: 'DIG, kazmak demek. Buyurun.', P: 'Bu oyunu bu site için yazdık. Bir yere dokunun ya da ok tuşlarını kullanın, altı elması en az hamleyle toplayın.', t: 'Elmas {e}, hamle {h}', b: 'Hepsini topladınız: {h} hamle. Yeni haritada daha azıyla deneyin.', y: 'Yeni harita', a: 'Kazı oyunu. Ok tuşlarıyla oynanır.' },
-  isT: 'Kurucumuzun geliştirdiği işler', ac: 'Siteyi aç', dene: 'Demoyu dene', geri: 'Önceki örnekler', ileri: 'Sonraki örnekler', kod: 'Kodu gör',
+  isT: 'Kurucumuzun geliştirdiği işler', ac: 'Siteyi aç', dene: 'Demoyu dene', filmAlt: 'Şantiyede topraktan çıkarılmış, siyah taştan dev DIG harfleri ve sarı bir ekskavatör', geri: 'Önceki örnekler', ileri: 'Sonraki örnekler', kod: 'Kodu gör',
   is: {
     resto: ['FARO Restoran Yönetimi', 'Sipariş, mutfak ekranı, QR menü, kasa, masa, stok ve raporlar. Her görevlinin kendi ekranı var.'],
     studio: ['Mode Digital Studio', 'Mode Academy’nin dijital üretim stüdyosunun tanıtım sitesi.'],
@@ -46,7 +46,7 @@ en: {
     ['Games', 'We explain by letting people play', 'We write games that run in the browser and on phones. We also bring game elements such as levels and badges into apps; TScan has both.'],
   ],
   oy: { T: 'So go ahead and dig.', P: 'We wrote this game for this site. Tap a spot or use the arrow keys, and collect all six gems in as few moves as you can.', t: 'Gems {e}, moves {h}', b: 'You got them all in {h} moves. Try a new map with fewer.', y: 'New map', a: 'Digging game. Play with the arrow keys.' },
-  isT: 'Work built by our founder', ac: 'Open the site', dene: 'Try the demo', geri: 'Previous samples', ileri: 'Next samples', kod: 'See the code',
+  isT: 'Work built by our founder', ac: 'Open the site', dene: 'Try the demo', filmAlt: 'Giant DIG letters of black stone dug out of the earth on a construction site, next to a yellow excavator', geri: 'Previous samples', ileri: 'Next samples', kod: 'See the code',
   is: {
     resto: ['FARO Restaurant Management', 'Orders, kitchen screen, QR menu, till, tables, stock and reports. Each role gets its own screen.'],
     studio: ['Mode Digital Studio', 'Showcase site for Mode Academy’s digital production studio.'],
@@ -79,7 +79,7 @@ so: {
     ['Games', 'Ciyaar ayaan wax ku sharaxnaa', 'Waxaan qornaa ciyaaro ku shaqeeya browser-ka iyo telefoonka. Heerar iyo billado ayaan sidoo kale ku darnaa barnaamijyada; TScan labaduba way ku jiraan.'],
   ],
   oy: { T: 'DIG macnaheedu waa qodis. Soo qod.', P: 'Ciyaartan waxaan u qornay websaydhkan. Meel taabo ama isticmaal furayaasha fallaaraha, oo lixda dheeman ku ururi tallaabooyinka ugu yar.', t: 'Dheeman {e}, tallaabo {h}', b: 'Dhammaan waad ururisay: {h} tallaabo. Khariidad cusub ku tijaabi in ka yar.', y: 'Khariidad cusub', a: 'Ciyaarta qodista. Ku ciyaar furayaasha fallaaraha.' },
-  isT: 'Shaqooyinka uu dhisay aasaasahayagu', ac: 'Fur websaydhka', dene: 'Tijaabi demo-ga', geri: 'Tusaalooyinkii hore', ileri: 'Tusaalooyinka xiga', kod: 'Eeg koodka',
+  isT: 'Shaqooyinka uu dhisay aasaasahayagu', ac: 'Fur websaydhka', dene: 'Tijaabi demo-ga', filmAlt: 'Xarfaha waaweyn ee DIG oo dhagax madow ah oo dhulka laga soo qoday, iyo cagaf jaalle ah', geri: 'Tusaalooyinkii hore', ileri: 'Tusaalooyinka xiga', kod: 'Eeg koodka',
   is: {
     resto: ['Maamulka Makhaayadda FARO', 'Dalabaadka, shaashadda jikada, menu QR, khasnadda, miisaska, kaydka iyo warbixinnada. Shaqaale kasta shaashaddiisa ayuu leeyahay.'],
     studio: ['Mode Digital Studio', 'Websaydhka istuudiyaha wax-soo-saarka dijitaalka ah ee Mode Academy.'],

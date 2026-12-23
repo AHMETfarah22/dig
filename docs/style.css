@@ -112,30 +112,33 @@ h1 { font-size: clamp(30px, 3.7vw, 52px); max-width: 19ch; }
 .bilgi .git { margin-top: auto; }
 #is-pms img { height: 100%; object-fit: cover; object-position: 50% 74%; }
 
-/* Ad: DIG'in üç kelimesi */
-.ad { background: var(--kum); padding: var(--ara) var(--kenar); }
-dl { margin-top: clamp(36px, 5vw, 72px); }
-dl > div { display: grid; grid-template-columns: 7fr 5fr; gap: 16px 48px; align-items: center; padding: clamp(20px, 2.4vw, 34px) 0; border-top: 2px solid var(--gece); }
-dt { font-size: clamp(42px, 7.6vw, 116px); letter-spacing: -.035em; line-height: 1.1; }
-dl > div { transition: background-color .3s, box-shadow .3s; }
-dl > div:hover { background: var(--p); box-shadow: 0 0 0 100vmax var(--p); clip-path: inset(0 -100vmax); }
-dl > div:nth-child(1) { --p: #92A8D1; }
-dl > div:nth-child(2) { --p: #88B04B; }
-dl > div:nth-child(3) { --p: #FF6F61; }
-dd p { margin-top: 8px; max-width: 48ch; }
-
-/* 3D kazı sahnesi: app.js açarsa. Açılmazsa üstteki düz liste kalır. */
-.sabit canvas { display: none; }
-.uc { padding: 0; height: 520vh; }
-.uc .sabit { position: sticky; top: 74px; height: calc(100svh - 74px); overflow: hidden; }
-.uc canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.uc h2, .uc dl > div { opacity: 0; transition: opacity .45s, transform .8s cubic-bezier(.2, .8, .2, 1); }
-.uc h2 { position: absolute; left: var(--kenar); top: clamp(28px, 5vw, 64px); transform: translateY(-16px); }
-.uc dl { margin: 0; }
-.uc dl > div, .uc dl > div:hover { position: absolute; left: var(--kenar); right: var(--kenar); top: clamp(24px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; padding: 0; border: 0; background: none; box-shadow: none; clip-path: none; visibility: hidden; transform: translateY(30px); }
-.uc dt { font-size: clamp(40px, 6vw, 96px); line-height: 1; }
-.uc h2.on { opacity: 1; transform: none; }
-.uc dl > div.on { opacity: 1; visibility: visible; transform: none; }
+/* Açılış filmi: önce kendi oynar, sonra kaydırdıkça yerin altına iner (.oynar yoksa durgun resim ve düz liste) */
+.film { position: relative; background: var(--gece); color: var(--inci); }
+.film video, .film canvas { display: none; }
+.film .ilk { width: 100%; height: auto; }
+.bas, .film dl { padding: clamp(28px, 4vw, 56px) var(--kenar); margin: 0; }
+.bas .btn { margin-top: 24px; }
+.film dl { display: grid; gap: 36px; }
+dt { font-size: clamp(42px, 7.6vw, 116px); letter-spacing: -.02em; line-height: 1; }
+dd h3 { margin-top: 14px; }
+dd p { margin-top: 8px; max-width: 46ch; }
+.oynar .film { height: 820vh; }
+.oynar .sabit { position: sticky; top: 74px; height: calc(100svh - 74px); overflow: hidden; }
+.oynar .durak { position: absolute; top: 34.5%; }
+.oynar .film :is(.ilk, video, canvas) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.oynar .film .ilk { visibility: hidden; }
+.oynar .film canvas { opacity: 0; transition: opacity .35s; }
+.oynar .film canvas.on { opacity: 1; }
+.oynar .sabit::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(11 18 21 / .86), rgb(11 18 21 / .5) 26%, transparent 52%); }
+.oynar .sabit::before { content: ""; position: absolute; z-index: 1; inset: 40% 0 0; pointer-events: none; background: linear-gradient(0deg, rgb(11 18 21 / .92) 30%, transparent); opacity: 0; transition: opacity .6s; }
+.oynar .sabit:has(dl > .on)::before { opacity: 1; }
+.oynar .bas, .oynar .film dl > div { position: absolute; z-index: 1; left: var(--kenar); right: var(--kenar); bottom: clamp(28px, 4vw, 56px); padding: 0; opacity: 0; visibility: hidden; transform: translateY(28px); transition: opacity .45s, transform .8s cubic-bezier(.2, .8, .2, 1), visibility .45s; }
+.oynar .film .on { opacity: 1; visibility: visible; transform: none; }
+.oynar .bas { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 64px; }
+.oynar .bas .btn { margin: 0; flex: none; }
+.oynar .film dl { padding: 0; }
+.oynar .film dl > div { display: grid; grid-template-columns: 1fr minmax(0, 46ch); gap: 24px 48px; align-items: end; }
+.oynar dd h3 { margin: 0; }
 
 .oyun { background: var(--gece); color: var(--inci); padding: clamp(40px, 4vw, 60px) var(--kenar); display: grid; grid-template-columns: 5fr 7fr; gap: 40px 64px; align-items: center; }
 .oyun h2 { font-size: clamp(32px, 4.2vw, 58px); }
@@ -235,9 +238,11 @@ footer { position: relative; isolation: isolate; }
   .yazi { padding: 0 24px 0 0; }
   .yazi .git { margin-top: 14px; }
   .ekran:not(.tel3) { aspect-ratio: 16/11; }
-  .uc dl > div, .uc dl > div:hover { display: block; top: 26px; max-width: 620px; }
-  .uc dd { margin-top: 14px; }
-  .uc dd p { font-size: 16px; line-height: 1.45; }
+  .oynar .film { height: 700vh; }
+  .oynar .bas, .oynar .film dl > div { display: block; }
+  .oynar .bas .btn { margin-top: 20px; }
+  .oynar .film dd { margin-top: 12px; }
+  .film dd p { font-size: 16px; line-height: 1.45; }
   .oklar { display: none; }
   .diger { gap: 18px; }
   .kurucu > img { position: static; }
@@ -260,3 +265,8 @@ footer { position: relative; isolation: isolate; }
   .surec li::before { font-size: 54px; margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+/* Dik ekranda harfler sığsın: gökyüzü yukarı, toprak aşağı uzar */
+@media (max-aspect-ratio: 1/1) {
+  .oynar .sabit { background: linear-gradient(180deg, #BFCFD8, #EFE9DD 34%, #5A462D 58%, var(--gece) 84%); }
+  .oynar .film .sabit video { inset: 24% 0 auto; height: auto; aspect-ratio: 13/10; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 80%, transparent); }
+}
