@@ -5,8 +5,8 @@ const V = Date.now().toString(36); // tarayıcı eski dosyayı göstermesin diye
 const ORIGIN = 'https://ahmetfarah22.github.io/dig'; // Kendi alan adınız olunca burayı değiştirin (sonunda / yok). Boş bırakılırsa site Google'a kapanır.
 const WA = 'https://wa.me/905416264074';
 const DEMO = 'https://ahmetfarah22.github.io/ornek-siteler/';
-const LINK = { sark: 'https://sarkkosesi.online/', sirac: 'https://18martsirackoleji.k12.tr/', faro: 'https://ahmetfarah22.github.io/faroperfom/', marifet: 'https://ahmetfarah22.github.io/Yamek-listy/', mode: 'https://modeacademy.tr/', studio: 'https://modeacademy.com.tr/' };
-const KOD = { tscan: 'https://github.com/AHMETfarah22/qr_cd', resto: 'https://github.com/AHMETfarah22/FARO-RESTUREND-AND-COFFE' };
+const LINK = { sark: 'https://sarkkosesi.online/', sirac: 'https://18martsirackoleji.k12.tr/', faro: 'https://ahmetfarah22.github.io/faroperfom/', marifet: 'https://ahmetfarah22.github.io/Yamek-listy/', mode: 'https://modeacademy.tr/', studio: 'https://modeacademy.com.tr/', resto: 'https://ahmetfarah22.github.io/FARO-RESTUREND-AND-COFFE/' };
+const KOD = { tscan: 'https://github.com/AHMETfarah22/qr_cd' };
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // harf, çizim, x, genişlik, görsel, iş, etiketin ortası (%)
 const HARF = [
@@ -41,7 +41,7 @@ for (const [l, t] of Object.entries(M)) {
   const b = l === 'tr' ? '' : '../';
   const a = `${b}assets/`;
   const dis = (href, ad, neyin) => `<a class="git" href="${href}" target="_blank" rel="noopener" aria-label="${e(`${ad}: ${neyin}`)}">${e(ad)}</a>`;
-  const git = (k) => LINK[k] ? dis(LINK[k], t.ac, t.is[k][0]) : KOD[k] ? dis(KOD[k], t.kod, t.is[k][0]) : '';
+  const git = (k) => LINK[k] ? dis(LINK[k], k === 'resto' ? t.dene : t.ac, t.is[k][0]) : KOD[k] ? dis(KOD[k], t.kod, t.is[k][0]) : '';
   const boy = { mode: 3415, sark: 3415, resto: 2001, sirac: 890 };
   const uzun = (k, w, h, alt = '') => `<div class="kare"><img loading="lazy" src="${a}${k}.webp" width="${w}" height="${h}" alt="${e(alt)}"></div>`;
   const pano = (k, c, ic) => `<article class="pano ${c}" id="is-${k}" ${pan(k)}><div class="yazi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div><div class="ekran${k === 'tscan' ? ' tel3' : ''}">${ic || uzun(k, k === 'sirac' ? 1424 : 1200, boy[k], t.is[k][0])}</div></article>`;
