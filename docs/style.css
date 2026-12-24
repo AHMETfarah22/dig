@@ -327,12 +327,13 @@ footer { position: relative; background: var(--gece); color: var(--inci); border
 @media (max-aspect-ratio: 1/1) { .oynar .sabit { background-image: url(assets/film/ilk-dik.webp?2); } }
 /* Kimin için: üç sayfaya giden büyük bağlantılar */
 .kime { background: var(--kum); padding: var(--ara) var(--kenar); }
+.kime > p { margin-top: 22px; max-width: 60ch; font-size: 20px; }
 .kime ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(32px, 4vw, 56px); }
 .kime a { --k: 26px; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(200px, 21vw, 320px); height: 100%; padding: 28px; background: var(--gece); color: var(--inci); clip-path: var(--kesik); text-decoration: none; transition: background-color .3s, color .3s; }
 .kime a:is(:hover, :focus-visible) { background: var(--p); color: var(--y); }
 .kime a:focus-visible { outline-offset: -10px; }
 .kime h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; }
-.kime p { margin-top: 10px; max-width: 30ch; }
+.kime a p { margin-top: 10px; max-width: 30ch; }
 /* Ayrı sayfalar */
 .kapak { background: var(--kum); padding: clamp(36px, 5vw, 80px) var(--kenar); display: grid; grid-template-columns: 5fr 6fr; gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
 .kapak h1 { font-size: clamp(38px, 4.8vw, 74px); }

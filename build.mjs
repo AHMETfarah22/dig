@@ -43,7 +43,7 @@ const yol = { tr: '', en: 'en/', so: 'so/' };
 // Google'ın okuduğu firma bilgisi. Kişi kaydı afmcoding.com ile aynı kimliği kullanır.
 const bilgi = (l, t, url, pg, k) => ({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'dıg.com', 'dig.yazilim'], inLanguage: Object.keys(M), publisher: { '@id': `${ORIGIN}/#org` } },
-  { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'Data • Intelligence • Games'], url: `${ORIGIN}/`, description: t.desc, logo: { '@type': 'ImageObject', url: `${ORIGIN}/assets/logo-512.png`, width: 512, height: 512 }, image: `${ORIGIN}/assets/og.jpg`, founder: { '@id': 'https://afmcoding.com/#person' }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }], contactPoint: [['+905416264074', 'TR'], ['+252907554481', 'SO']].map(([telephone, areaServed]) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone, areaServed, availableLanguage: ['tr', 'en', 'so'] })), sameAs: [INSTA] },
+  { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'Data • Intelligence • Games'], url: `${ORIGIN}/`, description: t.kim, disambiguatingDescription: t.s[0][1], logo: { '@type': 'ImageObject', url: `${ORIGIN}/assets/logo-512.png`, width: 512, height: 512 }, image: `${ORIGIN}/assets/og.jpg`, founder: { '@id': 'https://afmcoding.com/#person' }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }], contactPoint: [['+905416264074', 'TR'], ['+252907554481', 'SO']].map(([telephone, areaServed]) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone, areaServed, availableLanguage: ['tr', 'en', 'so'] })), sameAs: [INSTA] },
   { '@type': 'Person', '@id': 'https://afmcoding.com/#person', name: 'Ahmed Farah Mohamed', jobTitle: M[l].nav[3][1], url: 'https://afmcoding.com/', worksFor: { '@id': `${ORIGIN}/#org` }, sameAs: ['https://github.com/AHMETfarah22'] },
   { '@type': k === 'hakkimizda' ? 'AboutPage' : k === 'iletisim' ? 'ContactPage' : 'WebPage', '@id': `${url(l)}#webpage`, url: url(l), name: pg.title, description: pg.desc, inLanguage: l, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` }, primaryImageOfPage: `${ORIGIN}/assets/og.jpg` },
   ...(k ? [{ '@type': 'BreadcrumbList', '@id': `${url(l)}#yol`, itemListElement: [['DIG', `${ORIGIN}/${yol[l]}`], [pg.ad, url(l)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
@@ -93,6 +93,7 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 </section>
 <section class="kime">
   <h2>${e(t.kiT)}</h2>
+  <p>${e(t.kim)}</p>
   <ul>${['otel', 'okul', 'restoran'].map((x) => `<li><a href="${alt(x)}" ${pan({ otel: 'otel', okul: 'sirac', restoran: 'restoran' }[x])}><h3>${e(S[x][l].ad)}</h3><p>${e(S[x][l].kisa)}</p></a></li>`).join('')}</ul>
 </section>
 <section class="isler" id="isler">
@@ -184,7 +185,7 @@ ${k ? ust : ana}<section class="iletisim" id="iletisim">
 ${['otel', 'restoran', 'e-ticaret', 'klinik', 'guzellik'].map((k) => `<a class="pan" tabindex="-1" href="${DEMO}${k}/" target="_blank" rel="noopener"><img loading="lazy" src="${a}o-${k}.webp" width="640" height="1720" alt=""></a>`).join('')}
 <picture><source media="(max-width: 700px)" srcset="${a}film/gece-dik.webp?${V}" width="1080" height="1920"><img loading="lazy" src="${a}film/gece.webp?${V}" width="2000" height="1125" alt=""></picture>
 </div></div>
-<div class="toprak"><p>© 2026 DIG</p><p>Data • Intelligence • Games</p><a href="#icerik">${e(t.alt.yukari)}</a></div>
+<div class="toprak"><p>© 2026 ${l === 'tr' ? 'DIG Yazılım' : 'DIG Software'}</p><p>Data • Intelligence • Games</p><a href="#icerik">${e(t.alt.yukari)}</a></div>
 </footer>
 <script src="${b}app.js?${V}"></script>
 ${k ? '' : `<script src="${b}oyun.js?${V}"></script>\n`}</body>
