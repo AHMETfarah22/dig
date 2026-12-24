@@ -144,8 +144,8 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 <meta property="og:title" content="${e(pg.title)}"><meta property="og:description" content="${e(pg.desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="DIG Yazılım">
 ${seo}
 <meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="${ORIGIN}/dig-ikon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="${ORIGIN}/favicon.ico" sizes="48x48">
-<link rel="icon" href="${a}ikon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="${a}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${a}ikon-180.png">
 <script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('oynar')</script>

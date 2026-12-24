@@ -371,3 +371,4 @@ footer { position: relative; background: var(--gece); color: var(--inci); border
 .dip .soz .slogan { font: 500 19px/1.4 'General Sans', sans-serif; max-width: none; color: #C9C5BB; }
 [lang=so] .acilis h2 { max-width: none; }
 @media (min-width: 701px) { [lang=so] .acilis h2 { max-width: 19ch; } }
+.film .bas h1 { font-size: clamp(27px, 3.5vw, 60px); max-width: 24ch; }

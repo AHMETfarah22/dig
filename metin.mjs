@@ -1,10 +1,10 @@
 // Bütün yazılar burada. Değiştirince: node build.mjs
 export default {
 tr: {
-  title: 'DIG Yazılım | Otel, okul ve restoran için web sitesi ve yazılım',
-  desc: 'DIG Yazılım otel, okul ve restoranlara web sitesi, yönetim sistemi ve mobil uygulama kurar. Kurucu: Ahmed Farah Mohamed.',
-  skip: 'İçeriğe geç', nav: [['ad', 'Ne yapıyoruz'], ['isler', 'İşler'], ['ornek', 'Örnek siteler'], ['kurucu', 'Kurucu']], kiT: 'Kimin için kuruyoruz', kim: 'DIG Yazılım, Ahmed Farah Mohamed’in kurduğu yazılım firmasıdır. Türkiye ve Somali’deki otel, okul ve restoranlara web sitesi, yönetim sistemi ve mobil uygulama kurar.', hizT: 'Çözümler', menu: 'Ana menü', mn: 'Menü', dil: 'Dil', cta: 'Proje başlat', alt: { ilet: 'İletişim', yaz: 'WhatsApp’tan yazın', yukari: 'Başa dön' },
-  h1: 'Otelin, okulun, restoranın yazılımını kuruyoruz.', gor: 'İşlere bak',
+  title: 'DIG Yazılım | Animasyonlu web sitesi, otel sistemi, portal',
+  desc: 'DIG Yazılım animasyonlu web sitesi, otel yönetim sistemi, portal ve mobil uygulama geliştirir. Kurucu: Ahmed Farah Mohamed.',
+  skip: 'İçeriğe geç', nav: [['ad', 'Ne yapıyoruz'], ['isler', 'İşler'], ['ornek', 'Örnek siteler'], ['kurucu', 'Kurucu']], kiT: 'Kimin için kuruyoruz', kim: 'DIG Yazılım, Ahmed Farah Mohamed’in kurduğu yazılım firmasıdır. Türkiye ve Somali’deki işletmelere animasyonlu web siteleri, otel yönetim sistemleri, portallar ve mobil uygulamalar geliştirir.', hizT: 'Çözümler', menu: 'Ana menü', mn: 'Menü', dil: 'Dil', cta: 'Proje başlat', alt: { ilet: 'İletişim', yaz: 'WhatsApp’tan yazın', yukari: 'Başa dön' },
+  h1: 'Animasyonlu siteler, otel sistemleri, portallar ve uygulamalar geliştiriyoruz.', gor: 'İşlere bak',
   harf: ['Mode Academy', 'TScan', 'Kazı oyunu'],
   adT: 'Adımız, çalışma şeklimiz',
   ad: [
@@ -34,10 +34,10 @@ tr: {
   f: { ad: 'Adınız', tur: 'Ne lazım?', not: 'İşinizi kısaca anlatın', btn: 'WhatsApp’ta aç', hata: 'Adınızı yazın, sonra tekrar deneyin.', t: ['Web sitesi', 'Otel veya pansiyon sistemi', 'Okul veya kurum portalı', 'Online sipariş ya da mağaza', 'Mobil uygulama', 'Oyun', 'Yapay zekâ', 'Emin değilim'], m: 'Merhaba, ben {ad}. İhtiyacım: {tur}.' },
 },
 en: {
-  title: 'DIG Software | Websites and systems for hotels, schools, restaurants',
-  desc: 'DIG builds websites, management systems and mobile apps for hotels, schools and restaurants. Founder: Ahmed Farah Mohamed.',
-  skip: 'Skip to content', nav: [['ad', 'What we do'], ['isler', 'Work'], ['ornek', 'Sample sites'], ['kurucu', 'Founder']], kiT: 'Who we build for', kim: 'DIG Software (DIG Yazılım) is a software company founded by Ahmed Farah Mohamed. It builds websites, management systems and mobile apps for hotels, schools and restaurants in Turkey and Somalia.', hizT: 'Solutions', menu: 'Main menu', mn: 'Menu', dil: 'Language', cta: 'Start a project', alt: { ilet: 'Contact', yaz: 'Message us on WhatsApp', yukari: 'Back to top' },
-  h1: 'We build the software hotels, schools and restaurants run on.', gor: 'See the work',
+  title: 'DIG Software | Animated websites, hotel systems, portals, apps',
+  desc: 'DIG Software builds animated websites, hotel management systems, portals and mobile apps. Founder: Ahmed Farah Mohamed.',
+  skip: 'Skip to content', nav: [['ad', 'What we do'], ['isler', 'Work'], ['ornek', 'Sample sites'], ['kurucu', 'Founder']], kiT: 'Who we build for', kim: 'DIG Software (DIG Yazılım) is a software company founded by Ahmed Farah Mohamed. It builds animated websites, hotel management systems, portals and mobile apps for businesses in Turkey and Somalia.', hizT: 'Solutions', menu: 'Main menu', mn: 'Menu', dil: 'Language', cta: 'Start a project', alt: { ilet: 'Contact', yaz: 'Message us on WhatsApp', yukari: 'Back to top' },
+  h1: 'We build animated websites, hotel systems, portals and apps.', gor: 'See the work',
   harf: ['Mode Academy', 'TScan', 'Digging game'],
   adT: 'Our name is how we work',
   ad: [
@@ -67,10 +67,10 @@ en: {
   f: { ad: 'Your name', tur: 'What do you need?', not: 'A few words about your business', btn: 'Open in WhatsApp', hata: 'Enter your name, then try again.', t: ['Website', 'Hotel or guesthouse system', 'School or company portal', 'Online ordering or store', 'Mobile app', 'Game', 'AI', 'Not sure'], m: 'Hello, I’m {ad}. I need: {tur}.' },
 },
 so: {
-  title: 'DIG Software | Websaydhyo iyo nidaamyo hoteello, dugsiyo iyo makhaayado',
-  desc: 'DIG waxay huteelada, dugsiyada iyo makhaayadaha u dhistaa websaydhyo, nidaamyo maamul iyo barnaamijyo mobil. Aasaasaha: Ahmed Farah Mohamed.',
-  skip: 'U gudub qoraalka', nav: [['ad', 'Waxa aan qabanno'], ['isler', 'Shaqooyinka'], ['ornek', 'Tusaalooyin'], ['kurucu', 'Aasaasaha']], kiT: 'Cidda aan u dhisno', kim: 'DIG Software (DIG Yazılım) waa shirkad software oo uu aasaasay Ahmed Farah Mohamed. Waxay websaydhyo, nidaamyo maamul iyo barnaamijyo mobil u dhistaa huteelada, dugsiyada iyo makhaayadaha Soomaaliya iyo Turkiga.', hizT: 'Adeegyada', menu: 'Menu', mn: 'Menu', dil: 'Luqadda', cta: 'Bilow mashruuc', alt: { ilet: 'La xiriir', yaz: 'Nagu soo qor WhatsApp', yukari: 'Kor u noqo' },
-  h1: 'Waxaan software u dhisnaa huteelada, dugsiyada iyo makhaayadaha.', gor: 'Eeg shaqooyinka',
+  title: 'DIG Software | Websaydhyo, nidaamyo huteel iyo portal-lo',
+  desc: 'DIG Software waxay dhistaa websaydhyo dhaqdhaqaaq leh, nidaamyo huteel, portal-lo iyo barnaamijyo mobil. Aasaasaha: Ahmed Farah Mohamed.',
+  skip: 'U gudub qoraalka', nav: [['ad', 'Waxa aan qabanno'], ['isler', 'Shaqooyinka'], ['ornek', 'Tusaalooyin'], ['kurucu', 'Aasaasaha']], kiT: 'Cidda aan u dhisno', kim: 'DIG Software (DIG Yazılım) waa shirkad software oo uu aasaasay Ahmed Farah Mohamed. Waxay ganacsiyada Soomaaliya iyo Turkiga u dhistaa websaydhyo dhaqdhaqaaq leh, nidaamyo maamul huteel, portal-lo iyo barnaamijyo mobil.', hizT: 'Adeegyada', menu: 'Menu', mn: 'Menu', dil: 'Luqadda', cta: 'Bilow mashruuc', alt: { ilet: 'La xiriir', yaz: 'Nagu soo qor WhatsApp', yukari: 'Kor u noqo' },
+  h1: 'Websaydhyo dhaqdhaqaaq leh, nidaamyo huteel, portal-lo iyo barnaamijyo.', gor: 'Eeg shaqooyinka',
   harf: ['Mode Academy', 'TScan', 'Ciyaarta qodista'],
   adT: 'Dig u istaag, dig\u00a0u\u00a0dhis\u00a0website',
   ad: [
