@@ -8,6 +8,7 @@ const WA = 'https://wa.me/905416264074';
 const SLOGAN = 'Dig u istaag, dig u dhis website'; // Somalice söz oyunu: dimdik dur, sağlam kur
 const INSTA = 'https://www.instagram.com/dig.yazilim/'; // DIG hesabı. Kullanıcı adı değişirse burası da değişir.
 const DEMO = 'https://ahmetfarah22.github.io/ornek-siteler/';
+const YEREL = { punt: 'punt/' }; // DIG sitesinin içinde duran örnekler (docs/punt)
 const LINK = { sark: 'https://sarkkosesi.online/', sirac: 'https://18martsirackoleji.k12.tr/', faro: 'https://ahmetfarah22.github.io/faroperfom/', marifet: 'https://ahmetfarah22.github.io/Yamek-listy/', mode: 'https://modeacademy.tr/', studio: 'https://modeacademy.com.tr/', resto: 'https://ahmetfarah22.github.io/FARO-RESTUREND-AND-COFFE/' };
 const KOD = { tscan: 'https://github.com/AHMETfarah22/qr_cd' };
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -36,7 +37,7 @@ const P = {
   mavi: ['#0F4C81', N], serenity: ['#92A8D1', O], peri: ['#6667AB', N], yesil: ['#88B04B', O], zumrut: ['#009473', O], turkuaz: ['#45B5AA', O], sari: ['#F5DF4D', O],
   mercan: ['#FF6F61', O], magenta: ['#BB2649', N], seftali: ['#FFBE98', O], moka: ['#A47864', O], gul: ['#F7CAC9', O],
 };
-const RENK = { mode: 'mavi', resto: 'peri', sark: 'yesil', sirac: 'sari', tscan: 'zumrut', studio: 'mercan', pms: 'turkuaz', faro: 'magenta', marifet: 'seftali', otel: 'mavi', pansiyon: 'yesil', restoran: 'mercan', 'e-ticaret': 'moka', klinik: 'turkuaz', guzellik: 'gul', emlak: 'sari', kurumsal: 'peri', profil: 'seftali' };
+const RENK = { punt: 'serenity', mode: 'mavi', resto: 'peri', sark: 'yesil', sirac: 'sari', tscan: 'zumrut', studio: 'mercan', pms: 'turkuaz', faro: 'magenta', marifet: 'seftali', otel: 'mavi', pansiyon: 'yesil', restoran: 'mercan', 'e-ticaret': 'moka', klinik: 'turkuaz', guzellik: 'gul', emlak: 'sari', kurumsal: 'peri', profil: 'seftali' };
 const pan = (k) => `style="--p:${P[RENK[k]][0]};--y:${P[RENK[k]][1]}"`;
 const mark = `<svg viewBox="0 0 267 134" aria-hidden="true">${logo('currentColor', 'var(--i1)', 'var(--i2)')}</svg>`;
 const yol = { tr: '', en: 'en/', so: 'so/' };
@@ -63,7 +64,7 @@ for (const [l, t] of Object.entries(M)) for (const k of ['', ...Object.keys(S)])
   const uzun = (k, w, h, alt = '') => `<div class="kare"><img loading="lazy" src="${a}${k}.webp" width="${w}" height="${h}" alt="${e(alt)}"></div>`;
   const pano = (k, c, ic) => `<article class="pano ${c}" id="is-${k}" ${pan(k)}><div class="yazi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div><div class="ekran${k === 'tscan' ? ' tel3' : ''}">${ic || uzun(k, k === 'sirac' ? 1424 : 1200, boy[k], t.is[k][0])}</div></article>`;
   const kucuk = ([k, w, h]) => `<article class="kart" id="is-${k}" ${pan(k)}>${uzun(k, w, h, t.is[k][0])}<div class="bilgi"><h3>${e(t.is[k][0])}</h3><p>${e(t.is[k][1])}</p>${git(k)}</div></article>`;
-  const ornek = ([k, n]) => `<li><div class="asili"><a class="kart" draggable="false" ${pan(k)} href="${DEMO}${k}/" target="_blank" rel="noopener">${uzun(`o-${k}`, 640, 1720)}<div class="bilgi"><h3>${e(n)}</h3><span class="git">${e(t.ac)}</span></div></a></div></li>`;
+  const ornek = ([k, n]) => `<li><div class="asili"><a class="kart" draggable="false" ${pan(k)} href="${YEREL[k] ? `${b}${YEREL[k]}` : `${DEMO}${k}/`}" target="_blank" rel="noopener">${uzun(`o-${k}`, 640, 1720)}<div class="bilgi"><h3>${e(n)}</h3><span class="git">${e(t.ac)}</span></div></a></div></li>`;
   const url = (x) => `${ORIGIN}/${yol[x]}${k ? `${S[k].yol[x]}/` : ''}`;
   const seo = ORIGIN ? `<link rel="canonical" href="${url(l)}">
 ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x)}">`).join('\n')}
@@ -200,7 +201,7 @@ ${k ? '' : `<script src="${b}oyun.js?${V}"></script>\n`}</body>
 writeFileSync('docs/assets/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#0B1215" d="M0 0H64V64H0Z"/><g transform="translate(5 21.7) scale(.2023)">${logo(N, '#C9C5BB', '#96938B')}</g></svg>`);
 for (const [ad, yazi, sol, sag] of [['dig-logo', O, '#74777B', '#3F454A'], ['dig-logo-acik', N, '#C9C5BB', '#96938B']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
 if (ORIGIN) {
-  writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['', ...Object.keys(S)].flatMap((k) => { const y = Object.keys(yol).map((d) => [d, `${ORIGIN}/${yol[d]}${k ? `${S[k].yol[d]}/` : ''}`]); return y.map(([, u]) => `<url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${y.map(([d, z]) => `<xhtml:link rel="alternate" hreflang="${d}" href="${z}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${y[0][1]}"/></url>`); }).join('')}</urlset>\n`);
+  writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['', ...Object.keys(S)].flatMap((k) => { const y = Object.keys(yol).map((d) => [d, `${ORIGIN}/${yol[d]}${k ? `${S[k].yol[d]}/` : ''}`]); return y.map(([, u]) => `<url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${y.map(([d, z]) => `<xhtml:link rel="alternate" hreflang="${d}" href="${z}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${y[0][1]}"/></url>`); }).join('')}${Object.values(YEREL).map((y) => `<url><loc>${ORIGIN}/${y}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`);
   writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 }
 console.log('tamam');
