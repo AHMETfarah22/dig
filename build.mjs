@@ -44,10 +44,10 @@ const yol = { tr: '', en: 'en/', so: 'so/' };
 const bilgi = (l, t, url, pg, k) => ({ '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'dıg.com', 'dig.yazilim'], inLanguage: Object.keys(M), publisher: { '@id': `${ORIGIN}/#org` } },
   { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'DIG Yazılım', alternateName: ['DIG', 'DIG Software', 'Data • Intelligence • Games'], url: `${ORIGIN}/`, description: t.desc, logo: { '@type': 'ImageObject', url: `${ORIGIN}/assets/logo-512.png`, width: 512, height: 512 }, image: `${ORIGIN}/assets/og.jpg`, founder: { '@id': 'https://afmcoding.com/#person' }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }], contactPoint: [['+905416264074', 'TR'], ['+252907554481', 'SO']].map(([telephone, areaServed]) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone, areaServed, availableLanguage: ['tr', 'en', 'so'] })), sameAs: [INSTA] },
-  { '@type': 'Person', '@id': 'https://afmcoding.com/#person', name: 'Ahmed Farah Mohamed', url: 'https://afmcoding.com/', worksFor: { '@id': `${ORIGIN}/#org` }, sameAs: ['https://github.com/AHMETfarah22'] },
-  { '@type': 'WebPage', '@id': `${url(l)}#webpage`, url: url(l), name: pg.title, description: pg.desc, inLanguage: l, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` }, primaryImageOfPage: `${ORIGIN}/assets/og.jpg` },
+  { '@type': 'Person', '@id': 'https://afmcoding.com/#person', name: 'Ahmed Farah Mohamed', jobTitle: M[l].nav[3][1], url: 'https://afmcoding.com/', worksFor: { '@id': `${ORIGIN}/#org` }, sameAs: ['https://github.com/AHMETfarah22'] },
+  { '@type': k === 'hakkimizda' ? 'AboutPage' : k === 'iletisim' ? 'ContactPage' : 'WebPage', '@id': `${url(l)}#webpage`, url: url(l), name: pg.title, description: pg.desc, inLanguage: l, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` }, primaryImageOfPage: `${ORIGIN}/assets/og.jpg` },
   ...(k ? [{ '@type': 'BreadcrumbList', '@id': `${url(l)}#yol`, itemListElement: [['DIG', `${ORIGIN}/${yol[l]}`], [pg.ad, url(l)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] : []),
-  ...(pg.o ? [{ '@type': 'Service', '@id': `${url(l)}#hizmet`, name: pg.ad, serviceType: pg.ad, description: pg.desc, url: url(l), provider: { '@id': `${ORIGIN}/#org` }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }] }] : []),
+  ...(k && S[k].kap ? [{ '@type': 'Service', '@id': `${url(l)}#hizmet`, name: pg.ad, serviceType: pg.ad, description: pg.desc, url: url(l), provider: { '@id': `${ORIGIN}/#org` }, areaServed: [{ '@type': 'Country', name: 'Türkiye' }, { '@type': 'Country', name: 'Somalia' }] }] : []),
 ] });
 // k boşsa ana sayfa, doluysa sayfalar.mjs içindeki sayfa
 for (const [l, t] of Object.entries(M)) for (const k of ['', ...Object.keys(S)]) {
@@ -117,7 +117,7 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 <section class="surec"><h2>${e(t.suT)}</h2><ol>${t.su.map(([h, p]) => `<li><h3>${e(h)}</h3><p>${e(p)}</p></li>`).join('')}</ol></section>
 <section class="kurucu" id="kurucu">
   <img loading="lazy" src="${a}kurucu.webp?${V}" width="937" height="1024" alt="Ahmed Farah Mohamed">
-  <div><h2>Ahmed Farah Mohamed</h2>${t.kuP.map((p) => `<p>${e(p)}</p>`).join('')}<p>${e(t.kuL)}: <a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></p>
+  <div><h2>Ahmed Farah Mohamed</h2>${t.kuP.map((p) => `<p>${e(p)}</p>`).join('')}<p>${e(t.kuL)}: <a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></p><p><a href="${alt('hakkimizda')}">${e(S.hakkimizda[l].h1)}</a></p>
   <h3>${e(t.sT)}</h3>${t.s.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${e(c)}</p></details>`).join('')}</div>
 </section>
 `;
@@ -126,6 +126,9 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 <section class="neler"><h2>${e(pg.oT)}</h2><dl>${pg.o.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${e(p)}</dd></div>`).join('')}</dl></section>
 <section class="benzer"><h2>${e(pg.iT)}</h2><p>${e(pg.iP)}</p><div class="diger">${(S[k].is || []).map(kucuk).join('')}${(S[k].ornek || []).map((x) => `<article class="kart" ${pan(x)}>${uzun(`o-${x}`, 640, 1720, t.or[x])}<div class="bilgi"><h3>${e(t.or[x])}</h3>${dis(`${DEMO}${x}/`, t.ac, t.or[x])}</div></article>`).join('')}</div></section>
 <section class="sorular"><h2>${e(t.sT)}</h2><div>${pg.s.map(([q, c]) => `<details><summary>${e(q)}</summary><p>${e(c)}</p></details>`).join('')}</div></section>
+` : k === 'hakkimizda' ? `<section class="kapak"><div><h1>${e(pg.h1)}</h1><p>${e(pg.p)}</p><div class="dug"><a class="btn koyu" href="#iletisim">${e(t.cta)}</a></div></div><div class="tabela"><svg viewBox="0 0 267 134" role="img" aria-label="DIG logo">${logo(N, '#C9C5BB', '#96938B')}</svg><p>Data • Intelligence • Games</p></div></section>
+<section class="kurucu"><img src="${a}kurucu.webp?${V}" width="937" height="1024" alt="Ahmed Farah Mohamed"><div><p class="gorev">${e(pg.kT)}</p><h2>Ahmed Farah Mohamed</h2>${t.kuP.map((p) => `<p>${e(p)}</p>`).join('')}<p>${e(t.kuL)}: <a href="https://afmcoding.com/${yol[l]}" target="_blank" rel="noopener">afmcoding.com</a></p></div></section>
+<section class="neler"><h2>${e(pg.oT)}</h2><dl>${pg.o.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${e(p)}</dd></div>`).join('')}</dl></section>
 ` : `<section class="kapak yalin"><div><h1>${e(pg.h1)}</h1><p>${e(pg.p)}</p></div><ul><li>WhatsApp<a href="${WA}" target="_blank" rel="noopener">+90 541 626 4074</a></li><li>${e(t.tel[0])}<a href="tel:+905416264074">+90 541 626 4074</a></li><li>${e(t.tel[1])}<a href="tel:+252907554481">+252 90 755 4481</a></li><li>Instagram<a href="${INSTA}" target="_blank" rel="noopener">dig.yazilim</a></li></ul></section>
 `;
   const html = `<!doctype html>
@@ -139,8 +142,9 @@ ${Object.keys(M).map((x) => `<link rel="alternate" hreflang="${x}" href="${url(x
 <meta property="og:title" content="${e(pg.title)}"><meta property="og:description" content="${e(pg.desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="DIG Yazılım">
 ${seo}
 <meta name="theme-color" content="#F4F1EA">
-<link rel="icon" href="${a}icon.svg?${V}" type="image/svg+xml">
+<link rel="icon" href="${ORIGIN}/favicon.ico" sizes="48x48">
 <link rel="icon" href="${a}ikon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="${a}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${a}ikon-180.png">
 <script>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('oynar')</script>
 <link rel="preload" href="${a}font/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -190,7 +194,8 @@ ${k ? '' : `<script src="${b}oyun.js?${V}"></script>\n`}</body>
   mkdirSync(yer, { recursive: true });
   writeFileSync(`${yer}index.html`, html);
 }
-writeFileSync('docs/assets/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#0B1215" d="M10 0H64V54L54 64H0V10Z"/><path fill="#F4F1EA" d="M11 9H32A23 23 0 0 1 32 55H11Z"/><path fill="#74777B" d="M22 17H29.500V49L22 40Z"/><path fill="#2C3237" d="M29.500 17H37V40L29.500 49Z"/></svg>');
+// Küçük ikon da logonun tamamı: DIG. Değişirse png ve ico da yeniden çizilir.
+writeFileSync('docs/assets/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#0B1215" d="M0 0H64V64H0Z"/><g transform="translate(5 21.7) scale(.2023)">${logo(N, '#C9C5BB', '#96938B')}</g></svg>`);
 for (const [ad, yazi, sol, sag] of [['dig-logo', O, '#74777B', '#3F454A'], ['dig-logo-acik', N, '#C9C5BB', '#96938B']]) writeFileSync(`docs/assets/${ad}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 267 134">${logo(yazi, sol, sag)}</svg>`);
 if (ORIGIN) {
   writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${['', ...Object.keys(S)].flatMap((k) => { const y = Object.keys(yol).map((d) => [d, `${ORIGIN}/${yol[d]}${k ? `${S[k].yol[d]}/` : ''}`]); return y.map(([, u]) => `<url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>${y.map(([d, z]) => `<xhtml:link rel="alternate" hreflang="${d}" href="${z}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${y[0][1]}"/></url>`); }).join('')}</urlset>\n`);

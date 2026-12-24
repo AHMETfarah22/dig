@@ -340,6 +340,10 @@ footer { position: relative; background: var(--gece); color: var(--inci); border
 .kapak .dug { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
 .kapak .dug .git { margin: 0; }
 .kapak > img { --k: 34px; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; clip-path: var(--kesik); }
+.tabela { --k: 34px; background: var(--gece); color: #F4F1EA; clip-path: var(--kesik); aspect-ratio: 16/10; display: grid; place-content: center; justify-items: center; gap: 26px; }
+.tabela svg { width: min(62%, 360px); min-width: 180px; justify-self: center; }
+.kapak .tabela p { margin: 0; font-size: 16px; }
+.kurucu .gorev { margin: 0 0 6px; font-weight: 600; }
 .yalin ul { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .yalin li a { display: block; width: fit-content; padding: 6px 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; text-underline-offset: 6px; white-space: nowrap; }
 .neler, .sorular { background: var(--inci); padding: var(--ara) var(--kenar); display: grid; grid-template-columns: 5fr 7fr; gap: 36px clamp(32px, 6vw, 96px); align-items: start; }

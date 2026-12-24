@@ -2,7 +2,7 @@
 export default {
 tr: {
   title: 'DIG Yazılım | Otel, okul ve restoran için web sitesi ve yazılım',
-  desc: 'DIG Yazılım; otel, okul ve restoranlar için web sitesi, yönetim sistemi, mobil uygulama ve yapay zekâ kurar. AFM-CODING kurucusu Ahmed Farah Mohamed’in firması. Türkiye ve Somali.',
+  desc: 'DIG Yazılım otel, okul ve restoranlara web sitesi, yönetim sistemi ve mobil uygulama kurar. Kurucu: Ahmed Farah Mohamed.',
   skip: 'İçeriğe geç', nav: [['ad', 'Ne yapıyoruz'], ['isler', 'İşler'], ['ornek', 'Örnek siteler'], ['kurucu', 'Kurucu']], kiT: 'Kimin için kuruyoruz', hizT: 'Çözümler', menu: 'Ana menü', mn: 'Menü', dil: 'Dil', cta: 'Proje başlat', alt: { ilet: 'İletişim', yaz: 'WhatsApp’tan yazın', yukari: 'Başa dön' },
   h1: 'Otelin, okulun, restoranın yazılımını kuruyoruz.', gor: 'İşlere bak',
   harf: ['Mode Academy', 'TScan', 'Kazı oyunu'],
@@ -35,7 +35,7 @@ tr: {
 },
 en: {
   title: 'DIG Software | Websites and systems for hotels, schools, restaurants',
-  desc: 'DIG builds websites, management systems, mobile apps and AI for hotels, schools and restaurants in Turkey and Somalia. Founded by Ahmed Farah Mohamed of AFM-CODING.',
+  desc: 'DIG builds websites, management systems and mobile apps for hotels, schools and restaurants. Founder: Ahmed Farah Mohamed.',
   skip: 'Skip to content', nav: [['ad', 'What we do'], ['isler', 'Work'], ['ornek', 'Sample sites'], ['kurucu', 'Founder']], kiT: 'Who we build for', hizT: 'Solutions', menu: 'Main menu', mn: 'Menu', dil: 'Language', cta: 'Start a project', alt: { ilet: 'Contact', yaz: 'Message us on WhatsApp', yukari: 'Back to top' },
   h1: 'We build the software hotels, schools and restaurants run on.', gor: 'See the work',
   harf: ['Mode Academy', 'TScan', 'Digging game'],
@@ -68,7 +68,7 @@ en: {
 },
 so: {
   title: 'DIG Software | Websaydhyo iyo nidaamyo hoteello, dugsiyo iyo makhaayado',
-  desc: 'DIG (Data • Intelligence • Games) waxay huteelada, dugsiyada, makhaayadaha iyo ganacsiyada u dhistaa websaydhyo, nidaamyo maamul, barnaamijyo mobil iyo AI.',
+  desc: 'DIG waxay huteelada, dugsiyada iyo makhaayadaha u dhistaa websaydhyo, nidaamyo maamul iyo barnaamijyo mobil. Aasaasaha: Ahmed Farah Mohamed.',
   skip: 'U gudub qoraalka', nav: [['ad', 'Waxa aan qabanno'], ['isler', 'Shaqooyinka'], ['ornek', 'Tusaalooyin'], ['kurucu', 'Aasaasaha']], kiT: 'Cidda aan u dhisno', hizT: 'Adeegyada', menu: 'Menu', mn: 'Menu', dil: 'Luqadda', cta: 'Bilow mashruuc', alt: { ilet: 'La xiriir', yaz: 'Nagu soo qor WhatsApp', yukari: 'Kor u noqo' },
   h1: 'Waxaan software u dhisnaa huteelada, dugsiyada iyo makhaayadaha.', gor: 'Eeg shaqooyinka',
   harf: ['Mode Academy', 'TScan', 'Ciyaarta qodista'],
